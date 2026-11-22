@@ -1,6 +1,6 @@
 # Deep Learning Lab
 
-Neural networks and computer vision, from scalar backpropagation to training and evaluating Inception and ResNet models.
+A notebook-based study of neural networks, from scalar backpropagation and character-level language models to image classification, transfer learning, and object detection.
 
 The repository includes **MiniNN**, an educational library built with PyTorch tensor operations and autograd. I implement components, compare them with native PyTorch, and investigate how architecture and training choices affect results.
 
@@ -11,6 +11,7 @@ The repository includes **MiniNN**, an educational library built with PyTorch te
 - Checked outputs, gradients, BatchNorm statistics, and optimizer updates against native PyTorch.
 - Achieved **73.64% CIFAR-100 test accuracy** with a CIFAR-adapted ResNet-34 trained from scratch.
 - Evaluated calibration, class-level errors, inference latency, throughput, and GPU allocation.
+- Built synthetic localization tasks and grid-based Pascal VOC detectors, with bounding-box matching, non-maximum suppression, and per-class AP50 analysis.
 - Earlier CIFAR-10 experiments achieved **78.42% validation accuracy** with a custom CNN and **91.05% test accuracy** with an ImageNet-pretrained ResNet-18.
 
 Results across datasets and pretraining settings are separate experiments, not directly comparable scores.
@@ -31,7 +32,15 @@ Results across datasets and pretraining settings are separate experiments, not d
 | [Model comparison](DeepVisionLab/model_comparison/) | Cross-model reports and figures |
 | [MiniNN](DeepVisionLab/mininn/) | Reusable components |
 
-Shared datasets live under the ignored root `data/` folder. Makemore uses `data/names.txt`, and vision classification notebooks use `data/cifar/` for CIFAR-10 and CIFAR-100. Pascal VOC lives in the ignored `DeepVisionLab/object_detection/data/` folder.
+## Datasets
+
+| Dataset | Local path | Setup |
+|---|---|---|
+| Names | `data/names.txt` | Supply the names file before running the Makemore notebooks. |
+| CIFAR-10 and CIFAR-100 | `data/cifar/` | The training notebooks use torchvision to download the datasets as needed. |
+| Pascal VOC 2012 | `DeepVisionLab/object_detection/data/` | The VOC notebook downloads the train/validation archive through torchvision. An existing extraction should contain `VOCdevkit/VOC2012/` under this directory. |
+
+Git ignores these dataset paths and the local model weights. Keep downloaded data and image annotations in the corresponding data directory.
 
 ## CIFAR-100 Results
 
@@ -103,6 +112,22 @@ At batch size 32, peak PyTorch allocation was **2,590.78 MiB**, with **162.00 Mi
 
 Inception and ResNet benchmarks were collected in separate sessions. This is a descriptive comparison rather than a controlled performance study.
 
+## Object Detection
+
+The notebooks progress from [bounding-box conversions and IoU](DeepVisionLab/object_detection/localization_baseline.ipynb) through [single-object localization](DeepVisionLab/object_detection/single_object_localization.ipynb) and [synthetic multi-object detection](DeepVisionLab/object_detection/multi_object_detection.ipynb) to [Pascal VOC 2012](DeepVisionLab/object_detection/real_images_two_class_baseline.ipynb). The VOC notebook starts with cats and dogs, then expands to all 20 classes.
+
+| Experiment | Split | Recorded result |
+|---|---|---:|
+| Synthetic single-object localization | Validation | Mean IoU **0.7296** |
+| Synthetic multi-object detection, strided convolutional head | Held-out synthetic test | **62.68% F1** |
+| VOC cats and dogs, 128 × 128 input, score cutoff 0.28 | Held-out half of VOC validation | **12.29% F1** |
+| VOC 20 classes, 4 × 4 grid, 128 × 128 input | Tuning half of VOC validation | **4.46% mAP50** |
+| VOC 20 classes, 8 × 8 grid, 128 × 128 input | Tuning half of VOC validation | **3.88% mAP50** |
+
+The VOC experiments use 5,717 official training images and split the official validation set with seed 42 into 2,911 tuning images and 2,912 held-out images. The 20-class rows report the best validation checkpoints. mAP50 averages per-class average precision at an IoU threshold of 0.50.
+
+The 20-class notebook compares box coverage, score ranking, and the effect of non-maximum suppression. [Synthetic validation predictions](DeepVisionLab/object_detection/figures/multi_object_validation_predictions.png.png) illustrate the grid detector on generated examples.
+
 ## MiniNN
 
 | Module | Responsibilities |
@@ -165,40 +190,30 @@ Practical exercises cover embedding/one-hot equivalence, shape reasoning, manual
 
 Completion refers to the studied scope, not full reproduction of each paper’s experiments.
 
-## Running the Work
+## Run the Notebooks
 
-Dependencies include Python, PyTorch, torchvision, NumPy, Matplotlib, Jupyter, and TensorBoard.
+Use an environment with Python, PyTorch, torchvision, NumPy, Matplotlib, JupyterLab, and TensorBoard. Several training notebooks select `cuda` directly and expect a CUDA-capable PyTorch installation. Some foundational notebooks also use Graphviz, and the Rust log-sum-exp exercise uses a Rust notebook kernel.
 
-Install a PyTorch build appropriate for your CPU/CUDA environment. A fully pinned environment is not yet provided.
-
-From the repository root:
+From the repository root in Bash or WSL:
 
 ```bash
-PYTHONPATH="$PWD/DeepVisionLab" jupyter lab
-```
-
-Use each notebook's own folder as its kernel working directory. Before saving checkpoints in a fresh checkout, create the checkpoint folders you need. For example, from the repository root:
-
-```bash
-mkdir -p DeepVisionLab/{cnn,inception,transfer_learning,object_detection}/checkpoints
+export PYTHONPATH="$PWD/DeepVisionLab${PYTHONPATH:+:$PYTHONPATH}"
+mkdir -p data/cifar
+mkdir -p DeepVisionLab/{cnn,inception,transfer_learning}/checkpoints
 mkdir -p DeepVisionLab/resnet/checkpoints/{resnet18,resnet34}
+mkdir -p DeepVisionLab/object_detection/checkpoints/{voc_cat_dog,voc20}
+jupyter lab
 ```
 
-Start with `mlp_baseline.ipynb` and `cnn_baseline.ipynb`. Subsequent work includes:
+Open a notebook from the JupyterLab file browser and run it with its containing folder as the kernel working directory. Run cells in order to build the datasets and models before evaluation. Checkpoint-dependent cells need the matching local weights, which are produced by the corresponding training cells.
 
-- `mini_nn.ipynb`
-- `mininn_test.ipynb`
-- `pytorch_baseline.ipynb`
-- `transfer_learning.ipynb`
-- `mini_inception.ipynb`
-- `residualnet.ipynb`
+- Classification: start with the [MLP baseline](DeepVisionLab/mlp/mlp_baseline.ipynb) and [CNN baseline](DeepVisionLab/cnn/cnn_baseline.ipynb), then explore [Inception](DeepVisionLab/inception/mini_inception.ipynb), [ResNet](DeepVisionLab/resnet/residualnet.ipynb), or [transfer learning](DeepVisionLab/transfer_learning/transfer_learning.ipynb).
+- Detection: start with the [localization baseline](DeepVisionLab/object_detection/localization_baseline.ipynb), then follow the progression above.
 
-Run cells in order. For Makemore, use its notebook folder as the kernel working directory. Create fresh models after architecture changes, and attach each optimizer to the model being trained.
-
-To inspect the ResNet runs from the repository root:
+Inspect the training histories from the repository root:
 
 ```bash
-tensorboard --logdir DeepVisionLab/resnet/runs
+tensorboard --logdir_spec=resnet:DeepVisionLab/resnet/runs,detection:DeepVisionLab/object_detection/runs
 ```
 
 ### Checkpoints
@@ -223,7 +238,7 @@ saved_epoch = mini.load_checkpoint(
 
 Exact replay additionally requires RNG, scheduler, and data-pipeline state. Restoring the best checkpoint is distinct from resuming the last training epoch.
 
-Dataset directories, caches, and `.pt`/`.pth` checkpoints should be excluded from Git. Retain result summaries and exported figures. TensorBoard event files contain logged histories, not model checkpoints.
+Retain compact result summaries and exported figures with their experiments. TensorBoard event files record training histories.
 
 ## Limitations and Next Steps
 
@@ -232,8 +247,7 @@ Dataset directories, caches, and `.pt`/`.pth` checkpoints should be excluded fro
 - Some early staged runs have epoch-label caveats documented in their result summaries.
 - Models are CIFAR adaptations, not exact original-paper reproductions.
 - Custom `unfold` convolution trades simplicity for memory and speed; native kernels are more efficient in the measured workloads.
-- Next: a focused RNN/LSTM/GRU module, followed by segmentation.
-- MRI classification remains a separate possible project requiring a dataset and split audit.
+- Detection scores come from the exploratory runs shown in the notebooks. The 20-class comparison uses the tuning split.
 - Engineering follow-up: consolidate automated tests, pin dependencies, and improve exact training resumption.
 
 ## Acknowledgments
