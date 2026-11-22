@@ -19,12 +19,19 @@ Results across datasets and pretraining settings are separate experiments, not d
 
 | Location | Contents |
 |---|---|
-| `micrograd/` | Computation graphs, chain rule, and backpropagation |
-| `makemore/` | Character-level modeling, embeddings, MLPs, and manual backpropagation |
-| `DeepVisionLab/` | CNN experiments, architecture implementations, and evaluation |
-| `DeepVisionLab/mininn/` | Reusable MiniNN components |
-| `DeepVisionLab/results/` | Experiment summaries |
-| `DeepVisionLab/figures/` | Exported figures |
+| [basics](basics/) | Fundamentals by topic |
+| [micrograd](micrograd/) | Computation graphs, chain rule, and backpropagation |
+| [makemore](makemore/) | Character-level modeling, embeddings, and manual backpropagation |
+| [MLP](DeepVisionLab/mlp/) | Fully connected image classifiers |
+| [CNN](DeepVisionLab/cnn/) | Convolutional baselines and component checks |
+| [Inception](DeepVisionLab/inception/) | Inception implementations and experiments |
+| [ResNet](DeepVisionLab/resnet/) | Residual networks, figures, and TensorBoard runs |
+| [Transfer learning](DeepVisionLab/transfer_learning/) | ImageNet-pretrained ResNet fine-tuning |
+| [Object detection](DeepVisionLab/object_detection/) | Synthetic localization and Pascal VOC detection |
+| [Model comparison](DeepVisionLab/model_comparison/) | Cross-model reports and figures |
+| [MiniNN](DeepVisionLab/mininn/) | Reusable components |
+
+Shared datasets live under the ignored root `data/` folder. Makemore uses `data/names.txt`, and vision classification notebooks use `data/cifar/` for CIFAR-10 and CIFAR-100. Pascal VOC lives in the ignored `DeepVisionLab/object_detection/data/` folder.
 
 ## CIFAR-100 Results
 
@@ -37,7 +44,7 @@ Both architecture families were trained from scratch using 45,000 training image
 
 These compare complete configurations with different capacities and training settings. Higher accuracy does not necessarily imply lower NLL.
 
-![Final test accuracy](DeepVisionLab/figures/inception_resnet_final_test_accuracy.png)
+![Final test accuracy](DeepVisionLab/model_comparison/figures/inception_resnet_final_test_accuracy.png)
 
 ### Selected ResNet-34 Configuration
 
@@ -54,7 +61,7 @@ These compare complete configurations with different capacities and training set
 
 Experiments explored ResNet-18/34, Adam/AdamW, augmentation, ReLU/SiLU, learning-rate schedules, weight decay, and label smoothing. The best recorded ResNet-18 configuration reached **72.18% validation accuracy**.
 
-![Training curves](DeepVisionLab/figures/resnet34_label_smoothing_training_curves.png)
+![Training curves](DeepVisionLab/resnet/figures/resnet34_label_smoothing_training_curves.png)
 
 Training loss uses smoothed targets; validation loss uses ordinary cross-entropy. Their difference is not a direct train–validation loss gap.
 
@@ -92,7 +99,7 @@ Timing used 20 warm-up passes, 100 measured passes, and CUDA synchronization. In
 
 At batch size 32, peak PyTorch allocation was **2,590.78 MiB**, with **162.00 MiB** above the warmed baseline. Other live tensors contribute to these measurements; they are not isolated model-memory requirements.
 
-![Accuracy versus throughput](DeepVisionLab/figures/inception_resnet_accuracy_vs_throughput.png)
+![Accuracy versus throughput](DeepVisionLab/model_comparison/figures/inception_resnet_accuracy_vs_throughput.png)
 
 Inception and ResNet benchmarks were collected in separate sessions. This is a descriptive comparison rather than a controlled performance study.
 
@@ -167,11 +174,15 @@ Install a PyTorch build appropriate for your CPU/CUDA environment. A fully pinne
 From the repository root:
 
 ```bash
-cd DeepVisionLab
-jupyter lab
+PYTHONPATH="$PWD/DeepVisionLab" jupyter lab
 ```
 
-Use `DeepVisionLab/` as the working directory for the vision notebooks so `mininn` is importable.
+Use each notebook's own folder as its kernel working directory. Before saving checkpoints in a fresh checkout, create the checkpoint folders you need. For example, from the repository root:
+
+```bash
+mkdir -p DeepVisionLab/{cnn,inception,transfer_learning,object_detection}/checkpoints
+mkdir -p DeepVisionLab/resnet/checkpoints/{resnet18,resnet34}
+```
 
 Start with `mlp_baseline.ipynb` and `cnn_baseline.ipynb`. Subsequent work includes:
 
@@ -182,12 +193,12 @@ Start with `mlp_baseline.ipynb` and `cnn_baseline.ipynb`. Subsequent work includ
 - `mini_inception.ipynb`
 - `residualnet.ipynb`
 
-Run cells in order and check relative dataset/checkpoint paths. Create fresh models after architecture changes, and attach each optimizer to the model being trained.
+Run cells in order. For Makemore, use its notebook folder as the kernel working directory. Create fresh models after architecture changes, and attach each optimizer to the model being trained.
 
-To inspect logged runs from `DeepVisionLab/`:
+To inspect the ResNet runs from the repository root:
 
 ```bash
-tensorboard --logdir runs
+tensorboard --logdir DeepVisionLab/resnet/runs
 ```
 
 ### Checkpoints

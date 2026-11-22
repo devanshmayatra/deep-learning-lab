@@ -3,3 +3,6 @@
 *.pth
 *.pt
 *.h5
+**/data/
+*.xml
+**/data_1/

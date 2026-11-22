@@ -1,0 +1,27 @@
+{
+  "checkpoint": "best_voc_cat_dog_weighted_obj_adam_ep10.pt",
+  "training": {
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "epochs": 10,
+    "shuffle_seed": 42,
+    "pos_weight": 5.0,
+    "center_loss_weight": 1.0,
+    "flip_probability": 0.5,
+    "vertical_flip_probability": 0.0,
+    "median_wh": [
+      0.5680000185966492,
+      0.6639999747276306
+    ]
+  },
+  "checkpoint_selection": {
+    "saved_epoch": 10,
+    "score_threshold": 0.3,
+    "validation_f1": 0.1096
+  },
+  "inference": {
+    "size_strength": 1.0,
+    "score_threshold": 0.3,
+    "validation_f1": 0.1096
+  }
+}
