@@ -1,0 +1,15 @@
+{"time":"2026-11-27T01:24:03.721693241-05:00","level":"INFO","msg":"wandb-core"}
+{"time":"2026-11-27T01:24:03.721719282-05:00","level":"INFO","msg":"stream: starting","core version":"0.31.2"}
+{"time":"2026-11-27T01:24:03.722393457-05:00","level":"INFO","msg":"stream: created new stream","id":"0iwm93uo"}
+{"time":"2026-11-27T01:24:03.722495869-05:00","level":"INFO","msg":"stream: started"}
+{"time":"2026-11-27T01:24:03.722712354-05:00","level":"INFO","msg":"sender: started"}
+{"time":"2026-11-27T01:24:03.722739026-05:00","level":"INFO","msg":"handler: started"}
+{"time":"2026-11-27T01:24:03.722708774-05:00","level":"INFO","msg":"writer: started","stream_id":"0iwm93uo"}
+{"time":"2026-11-27T01:24:14.173358699-05:00","level":"WARN","msg":"tensorboard: no root directory","error":"timed out after 10s"}
+{"time":"2026-11-27T01:24:14.174084553-05:00","level":"INFO","msg":"tensorboard: tracking new log directory","logDir":"LocalOrCloudPath(LocalPath=\"/home/devansh/main/machine_learning/deep-learning-lab/DeepVisionLab/object_detection/runs/voc20_tv_frcnn_r50fpn_v2_coco_hflip_crop\")","namespace":""}
+{"time":"2026-11-27T01:24:14.174887227-05:00","level":"INFO","msg":"tensorboard: saving file","fileLocation":"/home/devansh/main/machine_learning/deep-learning-lab/DeepVisionLab/object_detection/runs/voc20_tv_frcnn_r50fpn_v2_coco_hflip_crop/events.out.tfevents.1795760644.Devansh.6373.4","runPath":"runs/voc20_tv_frcnn_r50fpn_v2_coco_hflip_crop/events.out.tfevents.1795760644.Devansh.6373.4"}
+{"time":"2026-11-27T04:49:19.526846955-05:00","level":"INFO","msg":"handler: operation stats","stats":{}}
+{"time":"2026-11-27T04:49:19.541109477-05:00","level":"INFO","msg":"stream: finishing up"}
+{"time":"2026-11-27T04:49:19.541219693-05:00","level":"INFO","msg":"handler: closed"}
+{"time":"2026-11-27T04:49:19.541344688-05:00","level":"INFO","msg":"sender: closed"}
+{"time":"2026-11-27T04:49:19.541361151-05:00","level":"INFO","msg":"stream: all finished"}

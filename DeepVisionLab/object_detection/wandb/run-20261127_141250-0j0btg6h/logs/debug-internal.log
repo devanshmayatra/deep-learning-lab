@@ -1,0 +1,17 @@
+{"time":"2026-11-27T14:12:50.911722245-05:00","level":"INFO","msg":"wandb-core"}
+{"time":"2026-11-27T14:12:50.912612942-05:00","level":"INFO","msg":"stream: starting","core version":"0.31.2"}
+{"time":"2026-11-27T14:12:50.918131839-05:00","level":"INFO","msg":"stream: created new stream","id":"0j0btg6h"}
+{"time":"2026-11-27T14:12:50.918749051-05:00","level":"INFO","msg":"handler: started"}
+{"time":"2026-11-27T14:12:50.918781013-05:00","level":"INFO","msg":"stream: started"}
+{"time":"2026-11-27T14:12:50.918829408-05:00","level":"INFO","msg":"writer: started","stream_id":"0j0btg6h"}
+{"time":"2026-11-27T14:12:50.918974953-05:00","level":"INFO","msg":"sender: started"}
+{"time":"2026-11-27T14:12:51.599913252-05:00","level":"INFO","msg":"tensorboard: tracking new log directory","logDir":"LocalOrCloudPath(LocalPath=\"/home/devansh/main/machine_learning/deep-learning-lab/DeepVisionLab/object_detection/runs/voc20_mini_frcnn_resnet_18block_fpn_adamw_cosine_256_hflip_crop_ep60\")","namespace":"_ep60"}
+{"time":"2026-11-27T14:12:51.650824635-05:00","level":"INFO","msg":"filestream: sending request","total_files":1,"events_offset":0,"events_lines":1}
+{"time":"2026-11-27T14:12:51.859467198-05:00","level":"INFO","msg":"filestream: request sent","status":"200 OK"}
+{"time":"2026-11-27T14:12:56.604380607-05:00","level":"INFO","msg":"tensorboard: saving file","fileLocation":"/home/devansh/main/machine_learning/deep-learning-lab/DeepVisionLab/object_detection/runs/voc20_mini_frcnn_resnet_18block_fpn_adamw_cosine_256_hflip_crop_ep60/events.out.tfevents.1795806771.Devansh.331676.1","runPath":"_ep60/events.out.tfevents.1795806771.Devansh.331676.1"}
+{"time":"2026-11-27T14:13:06.650663888-05:00","level":"INFO","msg":"filestream: sending request","total_files":1,"events_offset":1,"events_lines":1,"uploaded_len":2}
+{"time":"2026-11-27T14:13:06.770128148-05:00","level":"INFO","msg":"filestream: request sent","status":"200 OK"}
+{"time":"2026-11-27T14:13:21.722772009-05:00","level":"INFO","msg":"filestream: sending request","total_files":1,"events_offset":2,"events_lines":1}
+{"time":"2026-11-27T14:13:21.829331217-05:00","level":"INFO","msg":"filestream: request sent","status":"200 OK"}
+{"time":"2026-11-27T14:13:36.723668171-05:00","level":"INFO","msg":"filestream: sending request","total_files":1,"events_offset":3,"events_lines":1}
+{"time":"2026-11-27T14:13:36.843975552-05:00","level":"INFO","msg":"filestream: request sent","status":"200 OK"}

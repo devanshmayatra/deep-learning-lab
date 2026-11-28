@@ -1,0 +1,28 @@
+2026-11-27 14:21:03,244 INFO    MainThread:462103 [wandb_setup.py:_flush():81] Current SDK version is 0.31.2
+2026-11-27 14:21:03,244 INFO    MainThread:462103 [wandb_setup.py:_flush():81] Configure stats pid to 462103
+2026-11-27 14:21:03,244 INFO    MainThread:462103 [wandb_setup.py:_flush():81] Loading settings from environment variables
+2026-11-27 14:21:03,244 INFO    MainThread:462103 [wandb_init.py:setup_run_log_directory():740] Logging user logs to /home/devansh/main/machine_learning/deep-learning-lab/DeepVisionLab/object_detection/wandb/run-20261127_142103-4ow98475/logs/debug.log
+2026-11-27 14:21:03,244 INFO    MainThread:462103 [wandb_init.py:setup_run_log_directory():741] Logging internal logs to /home/devansh/main/machine_learning/deep-learning-lab/DeepVisionLab/object_detection/wandb/run-20261127_142103-4ow98475/logs/debug-internal.log
+2026-11-27 14:21:03,244 INFO    MainThread:462103 [wandb_init.py:monkeypatch_ipython():659] configuring jupyter hooks <wandb.sdk.wandb_init._WandbInit object at 0x75af610905d0>
+2026-11-27 14:21:03,245 INFO    MainThread:462103 [wandb_init.py:init():784] calling init triggers
+2026-11-27 14:21:03,245 INFO    MainThread:462103 [wandb_init.py:init():789] wandb.init called with sweep_config: {}
+config: {'model': 'MiniNN Faster R-CNN', 'residual_blocks': 18, 'fpn_levels': 2, 'image_size': 256, 'augmentation': 'horizontal_flip+crop', 'optimizer': 'AdamW', 'learning_rate': 0.001, 'weight_decay': 0.01, 'lr_schedule': 'cosine', 'epochs': 60, 'seed': 42, '_wandb': {}}
+2026-11-27 14:21:03,245 INFO    MainThread:462103 [wandb_init.py:init():832] starting backend
+2026-11-27 14:21:03,245 INFO    MainThread:462103 [wandb_init.py:init():847] sending inform_init request
+2026-11-27 14:21:03,248 INFO    MainThread:462103 [wandb_init.py:init():852] backend started and connected
+2026-11-27 14:21:03,273 INFO    MainThread:462103 [wandb_run.py:_label_probe_notebook():1213] probe notebook
+2026-11-27 14:21:03,288 INFO    MainThread:462103 [wandb_init.py:init():922] updated telemetry
+2026-11-27 14:21:03,297 INFO    MainThread:462103 [wandb_init.py:init():940] communicating run to backend with 90.0 second timeout
+2026-11-27 14:21:03,691 INFO    MainThread:462103 [wandb_run.py:_console_start():2531] atexit reg
+2026-11-27 14:21:03,691 INFO    MainThread:462103 [wandb_run.py:_redirect():2381] redirect: wrap_raw
+2026-11-27 14:21:03,691 INFO    MainThread:462103 [wandb_run.py:_redirect():2450] Wrapping output streams.
+2026-11-27 14:21:03,692 INFO    MainThread:462103 [wandb_run.py:_redirect():2473] Redirects installed.
+2026-11-27 14:21:03,697 INFO    MainThread:462103 [wandb_init.py:init():1007] run started, returning control to user process
+2026-11-27 14:21:03,699 INFO    MainThread:462103 [wandb_run.py:_finish():2303] finishing run devanshm-university-of-maryland/deepvisionlab-voc20/4ow98475
+2026-11-27 14:21:04,645 INFO    MainThread:462103 [jupyter.py:save_history():441] not saving jupyter history
+2026-11-27 14:21:04,645 INFO    MainThread:462103 [jupyter.py:save_ipynb():368] not saving jupyter notebook
+2026-11-27 14:21:04,645 INFO    MainThread:462103 [wandb_init.py:_jupyter_teardown():638] cleaning up jupyter logic
+2026-11-27 14:21:04,645 INFO    MainThread:462103 [wandb_run.py:_atexit_cleanup():2498] got exitcode: 1
+2026-11-27 14:21:04,645 INFO    MainThread:462103 [wandb_run.py:_restore():2480] restore
+2026-11-27 14:21:04,646 INFO    MainThread:462103 [wandb_run.py:_restore():2486] restore done
+2026-11-27 14:21:05,301 INFO    MainThread:462103 [wandb_run.py:_footer_sync_info():3955] logging synced files
