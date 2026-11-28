@@ -11,7 +11,7 @@ The repository includes **MiniNN**, an educational library built with PyTorch te
 - Checked outputs, gradients, BatchNorm statistics, and optimizer updates against native PyTorch.
 - Achieved **73.64% CIFAR-100 test accuracy** with a CIFAR-adapted ResNet-34 trained from scratch.
 - Evaluated calibration, class-level errors, inference latency, throughput, and GPU allocation.
-- Built synthetic localization tasks and grid-based Pascal VOC detectors, with bounding-box matching, non-maximum suppression, and per-class AP50 analysis.
+- Built grid-based detectors and Faster R-CNN in MiniNN. The 18-block ResNet-FPN trained from scratch reached **29.11% VOC07 mAP50** on the Pascal VOC 2007 test set.
 - Earlier CIFAR-10 experiments achieved **78.42% validation accuracy** with a custom CNN and **91.05% test accuracy** with an ImageNet-pretrained ResNet-18.
 
 Results across datasets and pretraining settings are separate experiments, not directly comparable scores.
@@ -28,7 +28,7 @@ Results across datasets and pretraining settings are separate experiments, not d
 | [Inception](DeepVisionLab/inception/) | Inception implementations and experiments |
 | [ResNet](DeepVisionLab/resnet/) | Residual networks, figures, and TensorBoard runs |
 | [Transfer learning](DeepVisionLab/transfer_learning/) | ImageNet-pretrained ResNet fine-tuning |
-| [Object detection](DeepVisionLab/object_detection/) | Synthetic localization and Pascal VOC detection |
+| [Object detection](DeepVisionLab/object_detection/) | Synthetic localization, Pascal VOC Faster R-CNN, and a wheat detection notebook |
 | [Model comparison](DeepVisionLab/model_comparison/) | Cross-model reports and figures |
 | [MiniNN](DeepVisionLab/mininn/) | Reusable components |
 
@@ -38,7 +38,8 @@ Results across datasets and pretraining settings are separate experiments, not d
 |---|---|---|
 | Names | `data/names.txt` | Supply the names file before running the Makemore notebooks. |
 | CIFAR-10 and CIFAR-100 | `data/cifar/` | The training notebooks use torchvision to download the datasets as needed. |
-| Pascal VOC 2012 | `DeepVisionLab/object_detection/data/` | The VOC notebook downloads the train/validation archive through torchvision. An existing extraction should contain `VOCdevkit/VOC2012/` under this directory. |
+| Pascal VOC 2012 and 2007 | `DeepVisionLab/object_detection/data/` | torchvision downloads VOC 2012 train/validation and VOC 2007 test as needed. An existing extraction should have `VOCdevkit/VOC2012/` and `VOCdevkit/VOC2007/` under this directory. |
+| Global Wheat Detection | `DeepVisionLab/object_detection/data/global-wheat-detection/` | Extract the competition files here, including `train.csv`, `sample_submission.csv`, `train/`, and `test/`. |
 
 Git ignores these dataset paths and the local model weights. Keep downloaded data and image annotations in the corresponding data directory.
 
@@ -128,6 +129,22 @@ The VOC experiments use 5,717 official training images and split the official va
 
 The 20-class notebook compares box coverage, score ranking, and the effect of non-maximum suppression. [Synthetic validation predictions](DeepVisionLab/object_detection/figures/multi_object_validation_predictions.png.png) illustrate the grid detector on generated examples.
 
+### Faster R-CNN on Pascal VOC
+
+The [two-stage implementation notebook](DeepVisionLab/object_detection/rcnn.ipynb) develops region proposals and RoI classification and refinement. The [Faster R-CNN experiments notebook](DeepVisionLab/object_detection/voc20_torchvision_fasterrcnn.ipynb) trains MiniNN detectors from scratch and evaluates a COCO-pretrained torchvision reference fine-tuned on VOC.
+
+| Detector | VOC 2007 test mAP50, 11-point | VOC 2007 test mAP50, all-points |
+|---|---:|---:|
+| MiniNN 12-block ResNet, flip + crop | 19.1889% | 15.8916% |
+| MiniNN 18-block ResNet with two-level FPN, flip + crop | **29.1054%** | **26.9565%** |
+| torchvision ResNet-50 FPN v2, COCO fine-tuning with flip + crop | 70.1774% | 72.0993% |
+
+The 18-block model trained for 60 epochs at 256 × 256 with AdamW and cosine decay. Its epoch-57 checkpoint reached **29.7695%** 11-point mAP50 on the VOC 2012 tuning split before evaluation on 4,952 VOC 2007 test images. The notebook checks test images for overlap with VOC 2012 using image IDs and decoded-pixel hashes. The two mAP50 columns use the same IoU threshold of 0.50 and different precision-recall interpolation rules.
+
+### Global Wheat Detection
+
+The [wheat notebook](DeepVisionLab/object_detection/kaggle_global_wheat_detection.ipynb) loads bounding boxes from the competition CSV, fine-tunes a torchvision detector, and writes a local submission CSV.
+
 ## MiniNN
 
 | Module | Responsibilities |
@@ -137,6 +154,7 @@ The 20-class notebook compares box coverage, score ranking, and the effect of no
 | `optim.py` | Adam and AdamW |
 | `training.py` | Training and sample-weighted evaluation |
 | `checkpoint.py` | Model and optional optimizer save/load |
+| `detection.py` | Region proposal and RoI heads, Faster R-CNN, and feature pyramid support |
 
 **Implementation scope:** PyTorch supplies tensors, CPU/GPU execution, and automatic differentiation. MiniNN implements layer computations, composition, and optimizer updates. It is not an independent tensor engine or a drop-in replacement for `torch.nn`.
 
@@ -192,7 +210,7 @@ Completion refers to the studied scope, not full reproduction of each paper’s 
 
 ## Run the Notebooks
 
-Use an environment with Python, PyTorch, torchvision, NumPy, Matplotlib, JupyterLab, and TensorBoard. Several training notebooks select `cuda` directly and expect a CUDA-capable PyTorch installation. Some foundational notebooks also use Graphviz, and the Rust log-sum-exp exercise uses a Rust notebook kernel.
+Use an environment with Python, PyTorch, torchvision, NumPy, Matplotlib, JupyterLab, and TensorBoard. Several training notebooks select `cuda` directly and expect a CUDA-capable PyTorch installation. Some foundational notebooks also use Graphviz, and the Rust log-sum-exp exercise uses a Rust notebook kernel. The wheat notebook uses pandas. The Faster R-CNN notebook imports Weights & Biases, and the 60-epoch training cell is configured to log metrics online as well as to local TensorBoard logs.
 
 From the repository root in Bash or WSL:
 
@@ -247,7 +265,7 @@ Retain compact result summaries and exported figures with their experiments. Ten
 - Some early staged runs have epoch-label caveats documented in their result summaries.
 - Models are CIFAR adaptations, not exact original-paper reproductions.
 - Custom `unfold` convolution trades simplicity for memory and speed; native kernels are more efficient in the measured workloads.
-- Detection scores come from the exploratory runs shown in the notebooks. The 20-class comparison uses the tuning split.
+- The grid detector comparisons use the VOC 2012 tuning split. The Faster R-CNN table uses the VOC 2007 test split. The torchvision reference uses COCO pretraining.
 - Engineering follow-up: consolidate automated tests, pin dependencies, and improve exact training resumption.
 
 ## Acknowledgments
