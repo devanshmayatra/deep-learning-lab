@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "topic": "basics/convolution",
+  "title": "Convolution arithmetic results",
+  "sections": [
+    {
+      "title": "Overview",
+      "notes_markdown": "The worked convolution produced a 1 × 2 × 2 output, and all four values matched the expected result. [Convolution arithmetic notebook](../cnn_filters.ipynb)",
+      "tables": []
+    }
+  ],
+  "observations": [
+    {
+      "metric": "output_matches",
+      "value": true,
+      "unit": null
+    },
+    {
+      "metric": "output_shape",
+      "value": [
+        1,
+        2,
+        2
+      ],
+      "unit": null
+    }
+  ],
+  "source_artifacts": {}
+}

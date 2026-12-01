@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "topic": "basics/activations",
+  "title": "PReLU results",
+  "sections": [
+    {
+      "title": "Overview",
+      "notes_markdown": "Manual input and slope gradients matched PyTorch autograd. The slope gradient for the saved example was −10. [PReLU notebook](../prelu.ipynb)",
+      "tables": []
+    }
+  ],
+  "observations": [
+    {
+      "metric": "slope_gradient",
+      "value": -10,
+      "unit": null
+    },
+    {
+      "metric": "input_gradients_match",
+      "value": true,
+      "unit": null
+    },
+    {
+      "metric": "slope_gradient_matches",
+      "value": true,
+      "unit": null
+    }
+  ],
+  "source_artifacts": {}
+}

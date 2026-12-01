@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "topic": "basics/vectors",
+  "title": "Vector and tensor shapes results",
+  "sections": [
+    {
+      "title": "Overview",
+      "notes_markdown": "Both saved examples report equality between embedding lookup and one-hot multiplication, and record shapes after projection, reduction, and flattening. [Vector and tensor shapes notebook](../vectors.ipynb)",
+      "tables": []
+    }
+  ],
+  "observations": [
+    {
+      "metric": "saved_matching_examples",
+      "value": 2,
+      "unit": "examples"
+    }
+  ],
+  "source_artifacts": {}
+}

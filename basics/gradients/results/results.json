@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "topic": "basics/gradients",
+  "title": "Manual gradients results",
+  "sections": [
+    {
+      "title": "Overview",
+      "notes_markdown": "The worked example records loss 10.5, weight gradient −14, and bias gradient −6 in the autograd comparison. [Manual gradients notebook](../gradients.ipynb)",
+      "tables": []
+    }
+  ],
+  "observations": [
+    {
+      "metric": "loss",
+      "value": 10.5,
+      "unit": null
+    },
+    {
+      "metric": "weight_gradient",
+      "value": -14,
+      "unit": null
+    },
+    {
+      "metric": "bias_gradient",
+      "value": -6,
+      "unit": null
+    }
+  ],
+  "source_artifacts": {}
+}

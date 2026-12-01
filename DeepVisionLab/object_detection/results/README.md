@@ -1,12 +1,14 @@
 # Object detection results
 
+[Download results.json](results.json)
+
 ## Saved evaluations
 
-| Experiment | Evaluation split | Result |
-|---|---|---:|
-| Synthetic single-object localization | Validation | Mean IoU 0.7296 |
-| Synthetic multi-object detector, strided convolutional head | Held-out synthetic test | F1 62.68% |
-| VOC cats and dogs, 128 × 128 | Held-out half of VOC 2012 validation | F1 12.29% at score cutoff 0.28 |
+| Experiment | Evaluation split | Metric | Mean IoU | F1 | Score cutoff |
+|---|---|---|---:|---:|---:|
+| Synthetic single-object localization | Validation | Mean IoU | 0.7296 | | |
+| Synthetic multi-object detector, strided convolutional head | Held-out synthetic test | F1 | | 62.68% | |
+| VOC cats and dogs, 128 × 128 | Held-out half of VOC 2012 validation | F1 | | 12.29% | 0.28 |
 
 [Single-object localization](../single_object_localization.ipynb) · [Synthetic multi-object detection](../multi_object_detection.ipynb) · [VOC grid detectors](../real_images_two_class_baseline.ipynb)
 

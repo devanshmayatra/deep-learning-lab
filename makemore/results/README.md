@@ -1,5 +1,7 @@
 # Makemore results
 
+[Download results.json](results.json)
+
 | Experiment | Training loss | Validation loss |
 |---|---:|---:|
 | [Three-character MLP](../makemore_2.ipynb) | 2.1512 | 2.1844 |

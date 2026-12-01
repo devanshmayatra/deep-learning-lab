@@ -1,5 +1,7 @@
 # Segmentation results
 
+[Download results.json](results.json)
+
 ## Pascal VOC 2012 semantic segmentation
 
 The table reports the peak logged validation mean IoU for the 21-class task, which includes background. Void pixels are ignored. [VOC semantic segmentation notebook](../semantic_segmentation_real.ipynb)

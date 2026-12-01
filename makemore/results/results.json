@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "topic": "makemore",
+  "title": "Makemore results",
+  "sections": [
+    {
+      "title": "Overview",
+      "notes_markdown": "The values are from saved notebook outputs. The [bigram exercise](../makemore_1.ipynb) records 228,146 examples. The manual backpropagation notebook also compares its intermediate and parameter gradients with autograd.",
+      "tables": [
+        {
+          "columns": [
+            {
+              "key": "experiment",
+              "label": "Experiment",
+              "unit": null
+            },
+            {
+              "key": "training_loss",
+              "label": "Training loss",
+              "unit": null
+            },
+            {
+              "key": "validation_loss",
+              "label": "Validation loss",
+              "unit": null
+            }
+          ],
+          "rows": [
+            {
+              "experiment": "[Three-character MLP](../makemore_2.ipynb)",
+              "training_loss": 2.1512,
+              "validation_loss": 2.1844
+            },
+            {
+              "experiment": "[Initialization and normalization study](../makemore_3.ipynb)",
+              "training_loss": 2.0657,
+              "validation_loss": 2.1058
+            },
+            {
+              "experiment": "[Manual backpropagation](../makemore_4.ipynb)",
+              "training_loss": 2.0702,
+              "validation_loss": 2.1111
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "metric": "bigram_training_examples",
+      "value": 228146,
+      "unit": "examples"
+    }
+  ],
+  "source_artifacts": {}
+}

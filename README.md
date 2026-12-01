@@ -18,6 +18,8 @@ Results across datasets and pretraining settings are separate experiments, not d
 
 ## Repository and Results
 
+Each results folder contains a README and a machine-readable `results.json`. The JSON includes named sections, numeric table rows, and individual observations. Percentage values use a 0–100 scale, and missing table values are `null`. Existing experiment artifacts remain available alongside the exports.
+
 | Location | Contents | Results |
 |---|---|---|
 | [Fundamentals](basics/) | Convolution, embeddings, gradients, initialization, and numerical stability | [Exercise results](basics/results/) |
@@ -25,12 +27,12 @@ Results across datasets and pretraining settings are separate experiments, not d
 | [Makemore](makemore/) | Character-level language models and manual backpropagation | [Results](makemore/results/) |
 | [MLP](DeepVisionLab/mlp/) | Fully connected image classifiers | [Results](DeepVisionLab/mlp/results/) |
 | [CNN](DeepVisionLab/cnn/) | CIFAR-10 convolutional baselines and component checks | [Results](DeepVisionLab/cnn/results/) |
-| [Inception](DeepVisionLab/inception/) | Inception implementations and experiments | [Experiment results](DeepVisionLab/inception/results/inception_experiments.py) |
-| [ResNet](DeepVisionLab/resnet/) | Residual networks, metrics, and TensorBoard runs | [Experiment results](DeepVisionLab/resnet/results/resnet_exp.py) |
+| [Inception](DeepVisionLab/inception/) | Inception implementations and experiments | [Experiment results](DeepVisionLab/inception/results/) |
+| [ResNet](DeepVisionLab/resnet/) | Residual networks, metrics, and TensorBoard runs | [Experiment results](DeepVisionLab/resnet/results/) |
 | [Transfer learning](DeepVisionLab/transfer_learning/) | ImageNet-pretrained ResNet fine-tuning | [Results and prediction examples](DeepVisionLab/transfer_learning/results/) |
 | [Object detection](DeepVisionLab/object_detection/) | Synthetic localization, Pascal VOC Faster R-CNN, and wheat detection | [Results and run peaks](DeepVisionLab/object_detection/results/) |
 | [Segmentation](DeepVisionLab/segmentation/) | Synthetic masks, VOC semantic segmentation, and Penn–Fudan Mask R-CNN | [Results and run peaks](DeepVisionLab/segmentation/results/) |
-| [Model comparison](DeepVisionLab/model_comparison/) | Cross-model reports and figures | [Classification progress](DeepVisionLab/model_comparison/results/classification_progress.json) |
+| [Model comparison](DeepVisionLab/model_comparison/) | Cross-model reports and figures | [Classification progress](DeepVisionLab/model_comparison/results/) |
 | [MiniNN](DeepVisionLab/mininn/) | Reusable neural network and detection components | [Verification results](DeepVisionLab/mininn/results/) |
 
 ## Datasets

@@ -1,5 +1,7 @@
 # CNN results
 
+[Download results.json](results.json)
+
 | CIFAR-10 experiment | Validation accuracy | Test accuracy |
 |---|---:|---:|
 | Augmented two-block CNN | 66.50% | 66.24% |

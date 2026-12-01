@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "topic": "basics/initialization",
+  "title": "Xavier initialization results",
+  "sections": [
+    {
+      "title": "Overview",
+      "notes_markdown": "In the five-layer tanh example, Xavier initialization left the final activation standard deviation at 0.324937. The small-scale baseline ended at 0.000010, while standard-normal weights left 77.93% of final-layer activations saturated. [Xavier initialization notebook](../xavier_init.ipynb)",
+      "tables": []
+    }
+  ],
+  "observations": [
+    {
+      "metric": "xavier_final_activation_std",
+      "value": 0.324937,
+      "unit": null
+    },
+    {
+      "metric": "small_scale_final_activation_std",
+      "value": 1e-05,
+      "unit": null
+    },
+    {
+      "metric": "normal_weight_final_saturation",
+      "value": 77.93,
+      "unit": "percent"
+    }
+  ],
+  "source_artifacts": {}
+}

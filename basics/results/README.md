@@ -1,5 +1,7 @@
 # Fundamentals results
 
+[Download results.json](results.json)
+
 - [PReLU](../activations/results/)
 - [Convolution arithmetic](../convolution/results/)
 - [Embedding lookup](../embeddings/results/)

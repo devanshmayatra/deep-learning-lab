@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "topic": "basics",
+  "title": "Fundamentals results",
+  "sections": [
+    {
+      "title": "Overview",
+      "notes_markdown": "- [PReLU](../activations/results/)\n- [Convolution arithmetic](../convolution/results/)\n- [Embedding lookup](../embeddings/results/)\n- [Manual gradients](../gradients/results/)\n- [Xavier initialization](../initialization/results/)\n- [Numerical stability](../numerical_stability/results/)\n- [Vector and tensor shapes](../vectors/results/)",
+      "tables": []
+    }
+  ],
+  "observations": [],
+  "source_artifacts": {}
+}
