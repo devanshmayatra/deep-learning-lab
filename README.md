@@ -1,6 +1,6 @@
 # Deep Learning Lab
 
-A notebook-based study of neural networks, from scalar backpropagation and character-level language models to image classification, transfer learning, and object detection.
+A notebook-based study of neural networks, from scalar backpropagation and character-level language models to image classification, transfer learning, object detection, and segmentation.
 
 The repository includes **MiniNN**, an educational library built with PyTorch tensor operations and autograd. I implement components, compare them with native PyTorch, and investigate how architecture and training choices affect results.
 
@@ -16,21 +16,22 @@ The repository includes **MiniNN**, an educational library built with PyTorch te
 
 Results across datasets and pretraining settings are separate experiments, not directly comparable scores.
 
-## Repository
+## Repository and Results
 
-| Location | Contents |
-|---|---|
-| [basics](basics/) | Fundamentals by topic |
-| [micrograd](micrograd/) | Computation graphs, chain rule, and backpropagation |
-| [makemore](makemore/) | Character-level modeling, embeddings, and manual backpropagation |
-| [MLP](DeepVisionLab/mlp/) | Fully connected image classifiers |
-| [CNN](DeepVisionLab/cnn/) | Convolutional baselines and component checks |
-| [Inception](DeepVisionLab/inception/) | Inception implementations and experiments |
-| [ResNet](DeepVisionLab/resnet/) | Residual networks, figures, and TensorBoard runs |
-| [Transfer learning](DeepVisionLab/transfer_learning/) | ImageNet-pretrained ResNet fine-tuning |
-| [Object detection](DeepVisionLab/object_detection/) | Synthetic localization, Pascal VOC Faster R-CNN, and a wheat detection notebook |
-| [Model comparison](DeepVisionLab/model_comparison/) | Cross-model reports and figures |
-| [MiniNN](DeepVisionLab/mininn/) | Reusable components |
+| Location | Contents | Results |
+|---|---|---|
+| [Fundamentals](basics/) | Convolution, embeddings, gradients, initialization, and numerical stability | [Exercise results](basics/results/) |
+| [Micrograd](micrograd/) | Computation graphs and scalar backpropagation | [Results](micrograd/results/) |
+| [Makemore](makemore/) | Character-level language models and manual backpropagation | [Results](makemore/results/) |
+| [MLP](DeepVisionLab/mlp/) | Fully connected image classifiers | [Results](DeepVisionLab/mlp/results/) |
+| [CNN](DeepVisionLab/cnn/) | CIFAR-10 convolutional baselines and component checks | [Results](DeepVisionLab/cnn/results/) |
+| [Inception](DeepVisionLab/inception/) | Inception implementations and experiments | [Experiment results](DeepVisionLab/inception/results/inception_experiments.py) |
+| [ResNet](DeepVisionLab/resnet/) | Residual networks, metrics, and TensorBoard runs | [Experiment results](DeepVisionLab/resnet/results/resnet_exp.py) |
+| [Transfer learning](DeepVisionLab/transfer_learning/) | ImageNet-pretrained ResNet fine-tuning | [Results and prediction examples](DeepVisionLab/transfer_learning/results/) |
+| [Object detection](DeepVisionLab/object_detection/) | Synthetic localization, Pascal VOC Faster R-CNN, and wheat detection | [Results and run peaks](DeepVisionLab/object_detection/results/) |
+| [Segmentation](DeepVisionLab/segmentation/) | Synthetic masks, VOC semantic segmentation, and Penn–Fudan Mask R-CNN | [Results and run peaks](DeepVisionLab/segmentation/results/) |
+| [Model comparison](DeepVisionLab/model_comparison/) | Cross-model reports and figures | [Classification progress](DeepVisionLab/model_comparison/results/classification_progress.json) |
+| [MiniNN](DeepVisionLab/mininn/) | Reusable neural network and detection components | [Verification results](DeepVisionLab/mininn/results/) |
 
 ## Datasets
 
@@ -40,6 +41,7 @@ Results across datasets and pretraining settings are separate experiments, not d
 | CIFAR-10 and CIFAR-100 | `data/cifar/` | The training notebooks use torchvision to download the datasets as needed. |
 | Pascal VOC 2012 and 2007 | `DeepVisionLab/object_detection/data/` | torchvision downloads VOC 2012 train/validation and VOC 2007 test as needed. An existing extraction should have `VOCdevkit/VOC2012/` and `VOCdevkit/VOC2007/` under this directory. |
 | Global Wheat Detection | `DeepVisionLab/object_detection/data/global-wheat-detection/` | Extract the competition files here, including `train.csv`, `sample_submission.csv`, `train/`, and `test/`. |
+| Penn–Fudan pedestrians | `DeepVisionLab/segmentation/data/PennFudanPed/` | The instance segmentation notebook downloads and extracts the dataset as needed. VOC semantic segmentation uses the shared Pascal VOC directory above. |
 
 Git ignores these dataset paths and the local model weights. Keep downloaded data and image annotations in the corresponding data directory.
 
@@ -145,6 +147,13 @@ The 18-block model trained for 60 epochs at 256 × 256 with AdamW and cosine dec
 
 The [wheat notebook](DeepVisionLab/object_detection/kaggle_global_wheat_detection.ipynb) loads bounding boxes from the competition CSV, fine-tunes a torchvision detector, and writes a local submission CSV.
 
+## Segmentation
+
+- **Pascal VOC 2012 semantic segmentation.** The CIFAR-100-initialized MiniNN ResNet-34 with a skip connection and weighted cross-entropy peaked at **25.24% validation mIoU**.
+- **Penn–Fudan instance segmentation.** On the same 25-image test split, MiniNN mask AP50 was **57.38%** from scratch and **70.28%** with a VOC detector backbone. COCO-pretrained torchvision Mask R-CNN reached **89.35%** mask AP50.
+
+The [segmentation results](DeepVisionLab/segmentation/results/) include box AP, mask AP75, and the validation peaks used for model selection.
+
 ## MiniNN
 
 | Module | Responsibilities |
@@ -231,7 +240,7 @@ Open a notebook from the JupyterLab file browser and run it with its containing 
 Inspect the training histories from the repository root:
 
 ```bash
-tensorboard --logdir_spec=resnet:DeepVisionLab/resnet/runs,detection:DeepVisionLab/object_detection/runs
+tensorboard --logdir_spec=resnet:DeepVisionLab/resnet/runs,detection:DeepVisionLab/object_detection/runs,segmentation:DeepVisionLab/segmentation/runs
 ```
 
 ### Checkpoints
