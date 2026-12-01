@@ -1,0 +1,28 @@
+2026-11-30 12:11:55,617 INFO    MainThread:28472 [wandb_setup.py:_flush():81] Current SDK version is 0.31.2
+2026-11-30 12:11:55,618 INFO    MainThread:28472 [wandb_setup.py:_flush():81] Configure stats pid to 28472
+2026-11-30 12:11:55,618 INFO    MainThread:28472 [wandb_setup.py:_flush():81] Loading settings from environment variables
+2026-11-30 12:11:55,618 INFO    MainThread:28472 [wandb_init.py:setup_run_log_directory():740] Logging user logs to /home/devansh/main/machine_learning/deep-learning-lab/DeepVisionLab/segmentation/wandb/run-20261130_121155-66hwauvj/logs/debug.log
+2026-11-30 12:11:55,618 INFO    MainThread:28472 [wandb_init.py:setup_run_log_directory():741] Logging internal logs to /home/devansh/main/machine_learning/deep-learning-lab/DeepVisionLab/segmentation/wandb/run-20261130_121155-66hwauvj/logs/debug-internal.log
+2026-11-30 12:11:55,618 INFO    MainThread:28472 [wandb_init.py:monkeypatch_ipython():659] configuring jupyter hooks <wandb.sdk.wandb_init._WandbInit object at 0x7459f8e97c90>
+2026-11-30 12:11:55,618 INFO    MainThread:28472 [wandb_init.py:init():784] calling init triggers
+2026-11-30 12:11:55,619 INFO    MainThread:28472 [wandb_init.py:init():789] wandb.init called with sweep_config: {}
+config: {'encoder': 'mininn_resnet34', 'decoder': 'stride4_skip', 'class_weights': [1.0, 9.931507110595703, 15.703277587890625, 9.18631362915039, 10.87766170501709, 10.974136352539062, 6.409017086029053, 7.138156414031982, 5.205528259277344, 7.953606128692627, 9.29621410369873, 7.46286153793335, 6.564867973327637, 8.848753929138184, 7.999791145324707, 3.8942553997039795, 10.596025466918945, 9.055233001708984, 7.08848762512207, 6.761256217956543, 8.97314167022705], 'initialization': 'cifar100_epoch36', 'seed': 42, 'epochs': 15, 'learning_rate': 0.0001, 'train_batch_size': 4, 'val_batch_size': 2, 'image_size': 128, 'ignore_index': 255, '_wandb': {}}
+2026-11-30 12:11:55,619 INFO    MainThread:28472 [wandb_init.py:init():832] starting backend
+2026-11-30 12:11:55,619 INFO    MainThread:28472 [wandb_init.py:init():847] sending inform_init request
+2026-11-30 12:11:55,624 INFO    MainThread:28472 [wandb_init.py:init():852] backend started and connected
+2026-11-30 12:11:55,653 INFO    MainThread:28472 [wandb_run.py:_label_probe_notebook():1213] probe notebook
+2026-11-30 12:11:55,674 INFO    MainThread:28472 [wandb_init.py:init():922] updated telemetry
+2026-11-30 12:11:55,683 INFO    MainThread:28472 [wandb_init.py:init():940] communicating run to backend with 90.0 second timeout
+2026-11-30 12:11:56,075 INFO    MainThread:28472 [wandb_run.py:_console_start():2531] atexit reg
+2026-11-30 12:11:56,075 INFO    MainThread:28472 [wandb_run.py:_redirect():2381] redirect: wrap_raw
+2026-11-30 12:11:56,075 INFO    MainThread:28472 [wandb_run.py:_redirect():2450] Wrapping output streams.
+2026-11-30 12:11:56,076 INFO    MainThread:28472 [wandb_run.py:_redirect():2473] Redirects installed.
+2026-11-30 12:11:56,080 INFO    MainThread:28472 [wandb_init.py:init():1007] run started, returning control to user process
+2026-11-30 12:11:56,081 INFO    MainThread:28472 [wandb_run.py:_finish():2303] finishing run devanshm-university-of-maryland/deepvisionlab-voc-segmentation/66hwauvj
+2026-11-30 12:11:58,302 INFO    MainThread:28472 [jupyter.py:save_history():441] not saving jupyter history
+2026-11-30 12:11:58,302 INFO    MainThread:28472 [jupyter.py:save_ipynb():368] not saving jupyter notebook
+2026-11-30 12:11:58,302 INFO    MainThread:28472 [wandb_init.py:_jupyter_teardown():638] cleaning up jupyter logic
+2026-11-30 12:11:58,302 INFO    MainThread:28472 [wandb_run.py:_atexit_cleanup():2498] got exitcode: 1
+2026-11-30 12:11:58,302 INFO    MainThread:28472 [wandb_run.py:_restore():2480] restore
+2026-11-30 12:11:58,302 INFO    MainThread:28472 [wandb_run.py:_restore():2486] restore done
+2026-11-30 12:11:59,160 INFO    MainThread:28472 [wandb_run.py:_footer_sync_info():3955] logging synced files

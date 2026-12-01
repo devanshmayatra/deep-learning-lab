@@ -1,0 +1,17 @@
+{"time":"2026-11-29T21:37:30.766145931-05:00","level":"INFO","msg":"wandb-core"}
+{"time":"2026-11-29T21:37:30.76621704-05:00","level":"INFO","msg":"stream: starting","core version":"0.31.2"}
+{"time":"2026-11-29T21:37:30.766902985-05:00","level":"INFO","msg":"stream: created new stream","id":"zworimmi"}
+{"time":"2026-11-29T21:37:30.766991384-05:00","level":"INFO","msg":"handler: started"}
+{"time":"2026-11-29T21:37:30.767074832-05:00","level":"INFO","msg":"stream: started"}
+{"time":"2026-11-29T21:37:30.767152015-05:00","level":"INFO","msg":"sender: started"}
+{"time":"2026-11-29T21:37:30.767165675-05:00","level":"INFO","msg":"writer: started","stream_id":"zworimmi"}
+{"time":"2026-11-29T21:37:31.086349077-05:00","level":"INFO","msg":"filestream: sending request","total_files":1}
+{"time":"2026-11-29T21:37:31.271759386-05:00","level":"INFO","msg":"filestream: request sent","status":"200 OK"}
+{"time":"2026-11-29T21:37:31.592321695-05:00","level":"INFO","msg":"fileTransfer: Close: file transfer manager closed"}
+{"time":"2026-11-29T21:37:31.592521036-05:00","level":"INFO","msg":"filestream: sending request","total_files":0,"uploaded_len":4,"complete":true,"exit_code":1}
+{"time":"2026-11-29T21:37:31.75469901-05:00","level":"INFO","msg":"filestream: request sent","status":"200 OK"}
+{"time":"2026-11-29T21:37:31.757967209-05:00","level":"INFO","msg":"handler: operation stats","stats":{}}
+{"time":"2026-11-29T21:37:31.764018506-05:00","level":"INFO","msg":"stream: finishing up"}
+{"time":"2026-11-29T21:37:31.764066871-05:00","level":"INFO","msg":"handler: closed"}
+{"time":"2026-11-29T21:37:31.764127149-05:00","level":"INFO","msg":"sender: closed"}
+{"time":"2026-11-29T21:37:31.764134663-05:00","level":"INFO","msg":"stream: all finished"}

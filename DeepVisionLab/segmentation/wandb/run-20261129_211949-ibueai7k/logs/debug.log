@@ -1,0 +1,68 @@
+2026-11-29 21:19:49,452 INFO    MainThread:377927 [wandb_init.py:setup_run_log_directory():740] Logging user logs to /home/devansh/main/machine_learning/deep-learning-lab/DeepVisionLab/segmentation/wandb/run-20261129_211949-ibueai7k/logs/debug.log
+2026-11-29 21:19:49,453 INFO    MainThread:377927 [wandb_init.py:setup_run_log_directory():741] Logging internal logs to /home/devansh/main/machine_learning/deep-learning-lab/DeepVisionLab/segmentation/wandb/run-20261129_211949-ibueai7k/logs/debug-internal.log
+2026-11-29 21:19:49,454 INFO    MainThread:377927 [wandb_init.py:monkeypatch_ipython():659] configuring jupyter hooks <wandb.sdk.wandb_init._WandbInit object at 0x733c5cfdfdd0>
+2026-11-29 21:19:49,454 INFO    MainThread:377927 [wandb_init.py:init():784] calling init triggers
+2026-11-29 21:19:49,455 INFO    MainThread:377927 [wandb_init.py:init():789] wandb.init called with sweep_config: {}
+config: {'encoder': 'mininn_resnet34', 'initialization': 'cifar100_epoch36', 'seed': 42, 'epochs': 5, 'learning_rate': 0.0001, 'train_batch_size': 4, 'val_batch_size': 2, 'image_size': 128, 'ignore_index': 255, '_wandb': {}}
+2026-11-29 21:19:49,455 INFO    MainThread:377927 [wandb_init.py:init():832] starting backend
+2026-11-29 21:19:49,455 INFO    MainThread:377927 [wandb_init.py:init():847] sending inform_init request
+2026-11-29 21:19:49,477 INFO    MainThread:377927 [wandb_init.py:init():852] backend started and connected
+2026-11-29 21:19:49,589 INFO    MainThread:377927 [wandb_run.py:_label_probe_notebook():1213] probe notebook
+2026-11-29 21:19:49,593 INFO    MainThread:377927 [wandb_init.py:init():922] updated telemetry
+2026-11-29 21:19:49,604 INFO    MainThread:377927 [wandb_init.py:init():940] communicating run to backend with 90.0 second timeout
+2026-11-29 21:19:50,399 INFO    MainThread:377927 [wandb_run.py:_console_start():2531] atexit reg
+2026-11-29 21:19:50,399 INFO    MainThread:377927 [wandb_run.py:_redirect():2381] redirect: wrap_raw
+2026-11-29 21:19:50,399 INFO    MainThread:377927 [wandb_run.py:_redirect():2450] Wrapping output streams.
+2026-11-29 21:19:50,400 INFO    MainThread:377927 [wandb_run.py:_redirect():2473] Redirects installed.
+2026-11-29 21:19:50,402 INFO    MainThread:377927 [wandb_init.py:init():1007] run started, returning control to user process
+2026-11-29 21:20:31,144 ERROR   wandb-AsyncioManager-main:377927 [asyncio_manager.py:fn_wrap_exceptions():197] Uncaught exception in run_soon callback.
+Traceback (most recent call last):
+  File "/home/devansh/miniconda3/envs/nn/lib/python3.11/site-packages/wandb/sdk/lib/asyncio_manager.py", line 195, in fn_wrap_exceptions
+    await fn()
+  File "/home/devansh/miniconda3/envs/nn/lib/python3.11/site-packages/wandb/sdk/lib/run_messages.py", line 90, in loop
+    await asyncio_compat.race(
+  File "/home/devansh/miniconda3/envs/nn/lib/python3.11/site-packages/wandb/sdk/lib/asyncio_compat.py", line 279, in race
+    async with open_task_group(race=True) as tg:
+  File "/home/devansh/miniconda3/envs/nn/lib/python3.11/contextlib.py", line 217, in __aexit__
+    await anext(self.gen)
+  File "/home/devansh/miniconda3/envs/nn/lib/python3.11/site-packages/wandb/sdk/lib/asyncio_compat.py", line 241, in open_task_group
+    await task_group._wait_all(race=race, timeout=exit_timeout)
+  File "/home/devansh/miniconda3/envs/nn/lib/python3.11/site-packages/wandb/sdk/lib/asyncio_compat.py", line 181, in _wait_all
+    raise exc
+  File "/home/devansh/miniconda3/envs/nn/lib/python3.11/site-packages/wandb/sdk/lib/run_messages.py", line 113, in _print_all
+    result = await handle.wait_async(timeout=None)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/devansh/miniconda3/envs/nn/lib/python3.11/site-packages/wandb/sdk/mailbox/mailbox_handle.py", line 127, in wait_async
+    response = await self._handle.wait_async(timeout=timeout)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/devansh/miniconda3/envs/nn/lib/python3.11/site-packages/wandb/sdk/mailbox/response_handle.py", line 123, in wait_async
+    raise HandleAbandonedError()
+wandb.sdk.mailbox.mailbox_handle.HandleAbandonedError
+2026-11-29 21:20:31,159 INFO    MainThread:377927 [wandb_run.py:_finish():2303] finishing run devanshm-university-of-maryland/deepvisionlab-voc-segmentation/ibueai7k
+2026-11-29 21:20:32,236 INFO    MainThread:377927 [jupyter.py:save_ipynb():368] [no run ID] not saving jupyter notebook
+2026-11-29 21:20:32,236 INFO    MainThread:377927 [wandb_init.py:_post_run_cell_hook():614] [no run ID] pausing backend
+2026-11-29 21:20:35,403 ERROR   wandb-AsyncioManager-main:377927 [asyncio_manager.py:fn_wrap_exceptions():197] Uncaught exception in run_soon callback.
+Traceback (most recent call last):
+  File "/home/devansh/miniconda3/envs/nn/lib/python3.11/site-packages/wandb/sdk/lib/asyncio_manager.py", line 195, in fn_wrap_exceptions
+    await fn()
+  File "/home/devansh/miniconda3/envs/nn/lib/python3.11/site-packages/wandb/sdk/lib/run_stopping.py", line 87, in loop
+    should_stop = await self._check_should_stop()
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/devansh/miniconda3/envs/nn/lib/python3.11/site-packages/wandb/sdk/lib/run_stopping.py", line 115, in _check_should_stop
+    handle = await self._interface.deliver_async(request)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/devansh/miniconda3/envs/nn/lib/python3.11/site-packages/wandb/sdk/interface/interface_sock.py", line 58, in deliver_async
+    handle = await self._client.deliver(request)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/devansh/miniconda3/envs/nn/lib/python3.11/site-packages/wandb/sdk/lib/service/service_client.py", line 57, in deliver
+    handle = self._mailbox.require_response(request)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/devansh/miniconda3/envs/nn/lib/python3.11/site-packages/wandb/sdk/mailbox/mailbox.py", line 89, in require_response
+    raise MailboxClosedError()
+wandb.sdk.mailbox.mailbox.MailboxClosedError
+2026-11-29 21:23:05,730 INFO    MainThread:377927 [wandb_init.py:_pre_run_cell_hook():625] [no run ID] resuming backend
+2026-11-29 21:23:05,843 INFO    MainThread:377927 [jupyter.py:save_ipynb():368] [no run ID] not saving jupyter notebook
+2026-11-29 21:23:05,843 INFO    MainThread:377927 [wandb_init.py:_post_run_cell_hook():614] [no run ID] pausing backend
+2026-11-29 21:33:01,202 INFO    MainThread:377927 [wandb_init.py:_pre_run_cell_hook():625] [no run ID] resuming backend
+2026-11-29 21:33:01,279 INFO    MainThread:377927 [jupyter.py:save_ipynb():368] [no run ID] not saving jupyter notebook
+2026-11-29 21:33:01,280 INFO    MainThread:377927 [wandb_init.py:_post_run_cell_hook():614] [no run ID] pausing backend

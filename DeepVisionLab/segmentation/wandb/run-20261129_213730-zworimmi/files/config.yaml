@@ -1,0 +1,56 @@
+_wandb:
+    value:
+        cli_version: 0.31.2
+        e:
+            01a22a50-890b-7774-a1af-756c85431715:
+                codePath: /home/devansh/main/machine_learning/deep-learning-lab/DeepVisionLab/segmentation/semantic_segmentation_real.ipynb
+                codePathLocal: semantic_segmentation_real.ipynb
+                email: devanshm667@gmail.com
+                executable: /home/devansh/miniconda3/envs/nn/bin/python
+                git:
+                    commit: 5910b5eb5df781ea529fd635a7f8ba1c954ddb92
+                    remote: git@github.com:devanshmayatra/neural-networks-zero-to-hero.git
+                host: Devansh
+                os: Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43
+                program: /home/devansh/main/machine_learning/deep-learning-lab/DeepVisionLab/segmentation/semantic_segmentation_real.ipynb
+                python: CPython 3.11.16
+                root: /home/devansh/main/machine_learning/deep-learning-lab/DeepVisionLab/segmentation
+                startedAt: "2026-11-30T02:37:30.752347Z"
+                writerId: 01a22a50-890b-7774-a1af-756c85431715
+        m: []
+        python_version: 3.11.16
+        t:
+            "1":
+                - 1
+                - 41
+            "2":
+                - 1
+                - 41
+            "3":
+                - 2
+                - 13
+                - 16
+            "4": 3.11.16
+            "5": 0.31.2
+            "8":
+                - 1
+            "12": 0.31.2
+            "13": linux-x86_64
+encoder:
+    value: mininn_resnet34
+epochs:
+    value: 5
+ignore_index:
+    value: 255
+image_size:
+    value: 128
+initialization:
+    value: cifar100_epoch36
+learning_rate:
+    value: 0.0001
+seed:
+    value: 42
+train_batch_size:
+    value: 4
+val_batch_size:
+    value: 2

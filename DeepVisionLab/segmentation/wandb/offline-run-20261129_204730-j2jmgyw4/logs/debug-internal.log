@@ -1,0 +1,13 @@
+{"time":"2026-11-29T20:47:30.72734921-05:00","level":"INFO","msg":"wandb-core"}
+{"time":"2026-11-29T20:47:30.727400357-05:00","level":"INFO","msg":"stream: starting","core version":"0.31.2"}
+{"time":"2026-11-29T20:47:30.728273503-05:00","level":"INFO","msg":"stream: created new stream","id":"j2jmgyw4"}
+{"time":"2026-11-29T20:47:30.7284567-05:00","level":"INFO","msg":"handler: started"}
+{"time":"2026-11-29T20:47:30.729191311-05:00","level":"INFO","msg":"stream: started"}
+{"time":"2026-11-29T20:47:30.729356124-05:00","level":"INFO","msg":"sender: started"}
+{"time":"2026-11-29T20:47:30.729381894-05:00","level":"INFO","msg":"writer: started","stream_id":"j2jmgyw4"}
+{"time":"2026-11-29T20:47:50.76478472-05:00","level":"ERROR","msg":"monitor: symon subscribe failed: rpc error: code = Unavailable desc = connection error: desc = \"error reading server preface: raw-read unix @->/tmp/wandb_symon-412357-420018-1796003250760.sock: use of closed network connection\""}
+{"time":"2026-11-29T20:54:19.323358087-05:00","level":"INFO","msg":"handler: operation stats","stats":{}}
+{"time":"2026-11-29T20:54:19.337944573-05:00","level":"INFO","msg":"stream: finishing up"}
+{"time":"2026-11-29T20:54:19.338018994-05:00","level":"INFO","msg":"handler: closed"}
+{"time":"2026-11-29T20:54:19.338082885-05:00","level":"INFO","msg":"sender: closed"}
+{"time":"2026-11-29T20:54:19.338094196-05:00","level":"INFO","msg":"stream: all finished"}

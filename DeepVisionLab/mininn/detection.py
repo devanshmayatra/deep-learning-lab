@@ -5,6 +5,7 @@ import torch.nn.functional as F
 
 from .containers import Sequential
 from .layers import Conv2D, Linear, ReLU
+from torchvision.ops import roi_align
 
 
 class RPNHead(Sequential):
@@ -43,7 +44,6 @@ class RPNHead(Sequential):
         logits = self.objectness(shared).permute(0, 2, 3, 1)
         deltas = self.box_regression(shared).permute(0, 2, 3, 1)
         return logits.reshape(batch, num_boxes), deltas.reshape(batch, num_boxes, 4)
-
 
 class RoIHead(Sequential):
     """Classify pooled RoIs and predict class-agnostic box offsets."""
@@ -109,23 +109,57 @@ def _sample(labels, count, max_positive, *, negative_scores=None, hard_fraction=
     random_order = torch.randperm(len(negative), device=labels.device)
     return torch.cat((positive, negative[random_order[:negative_count]]))
 
+def build_mask_targets(boxes, matched_indices, gt_masks, output_size=(28, 28)):
+    if len(boxes) == 0:
+        return boxes.new_empty((0, *output_size), dtype=torch.float32)
 
-def _match(candidates, boxes, labels, *, low, high, force_match=False):
+    boxes = boxes.float()
+    gt_masks = gt_masks.to(boxes.device)
+    matched_indices = matched_indices.to(device=boxes.device, dtype=torch.long)
+    matched_masks = gt_masks[matched_indices].float().unsqueeze(1)
+
+    batch_indices = torch.arange(len(boxes), device=boxes.device, dtype=boxes.dtype)
+    rois = torch.cat([batch_indices[:, None], boxes], dim=1)
+
+    return roi_align(
+        matched_masks,
+        rois,
+        output_size=output_size,
+        spatial_scale=1.0,
+        sampling_ratio=2,
+        aligned=True,
+    )[:, 0]
+
+
+def _match(
+    candidates, boxes, labels, *,
+    low, high, force_match=False, return_matched_indices=False,
+):
     from torchvision.ops import box_iou
 
     if len(boxes) == 0 or len(candidates) == 0:
-        return labels.new_zeros(len(candidates)), candidates.new_zeros(candidates.shape)
+        assigned = labels.new_zeros(len(candidates))
+        encoded = candidates.new_zeros(candidates.shape)
+        matched = labels.new_full((len(candidates),), -1)
+    else:
+        iou = box_iou(candidates, boxes)
+        best_iou, matched = iou.max(dim=1)
 
-    iou = box_iou(candidates, boxes)
-    best_iou, matched = iou.max(dim=1)
-    assigned = labels[matched].clone()
-    assigned[best_iou < high] = -1
-    assigned[best_iou < low] = 0
-    if force_match:
-        best_per_target = iou.max(dim=0).values
-        rows = (iou == best_per_target).any(dim=1)
-        assigned[rows] = labels[matched[rows]]
-    return assigned, _encode_boxes(candidates, boxes[matched])
+        assigned = labels[matched].clone()
+        assigned[best_iou < high] = -1
+        assigned[best_iou < low] = 0
+
+        if force_match:
+            best_per_target = iou.max(dim=0).values
+            rows = (iou == best_per_target).any(dim=1)
+            assigned[rows] = labels[matched[rows]]
+
+        encoded = _encode_boxes(candidates, boxes[matched])
+
+    if return_matched_indices:
+        return assigned, encoded, matched
+
+    return assigned, encoded
 
 
 class FasterRCNN(Sequential):
@@ -219,12 +253,60 @@ class FasterRCNN(Sequential):
 
         classes, offsets = self.roi_head(self._pool(features, proposals))
         sizes = [len(boxes) for boxes in proposals]
-        return [
+
+        detections = [
             self._detections(boxes, scores, box_offsets, image_size)
             for boxes, scores, box_offsets in zip(
                 proposals, classes.split(sizes), offsets.split(sizes)
             )
         ]
+
+        from torchvision.ops import clip_boxes_to_image
+
+        scale = getattr(self, "mask_box_scale", 1.0)
+        final_boxes = []
+        for detection in detections:
+            boxes = detection["boxes"]
+            center = (boxes[:, :2] + boxes[:, 2:]) * 0.5
+            half_size = (boxes[:, 2:] - boxes[:, :2]) * (0.5 * scale)
+            expanded = torch.cat((center - half_size, center + half_size), dim=1)
+            final_boxes.append(clip_boxes_to_image(expanded, image_size))
+        counts = [len(boxes) for boxes in final_boxes]
+        height, width = image_size
+
+        if sum(counts) == 0:
+            for detection in detections:
+                detection["masks"] = detection["boxes"].new_zeros(
+                    (0, height, width), dtype=torch.bool
+                )
+            return detections
+
+        mask_features = self._pool(features, final_boxes)
+        mask_logits = self.mask_head(mask_features)  # [total_detections, 1, h, w]
+
+        for detection, boxes, image_logits in zip(detections, final_boxes, mask_logits.split(counts)):
+            masks = boxes.new_zeros((len(boxes), height, width), dtype=torch.bool)
+
+            for i, (box, logits) in enumerate(zip(boxes, image_logits)):
+                x1 = max(0, int(box[0].floor().item()))
+                y1 = max(0, int(box[1].floor().item()))
+                x2 = min(width, int(box[2].ceil().item()))
+                y2 = min(height, int(box[3].ceil().item()))
+
+                if x2 <= x1 or y2 <= y1:
+                    continue
+
+                resized = F.interpolate(
+                    logits.unsqueeze(0),
+                    size=(y2 - y1, x2 - x1),
+                    mode="bilinear",
+                    align_corners=False,
+                )[0, 0]
+                masks[i, y1:y2, x1:x2] = resized > 0
+
+            detection["masks"] = masks
+
+        return detections
 
     def _rpn_predictions(self, features):
         anchors = self._anchors(features)
@@ -250,6 +332,7 @@ class FasterRCNN(Sequential):
         objectness_loss = logits.sum() * 0
         rpn_box_loss = deltas.sum() * 0
         sampled_boxes, roi_labels, roi_targets = [], [], []
+        mask_boxes, mask_gt_indices = [], []
 
         for image_index, (scores, offsets, candidates, target) in enumerate(
             zip(logits, deltas, proposals, targets)
@@ -269,9 +352,19 @@ class FasterRCNN(Sequential):
                 rpn_box_loss = rpn_box_loss + F.smooth_l1_loss(
                     offsets[positive], anchor_targets[positive]
                 )
+                
+            candidates = torch.cat((candidates, boxes), dim=0)
+            assigned, encoded, matched_gt_idx = _match(
+                candidates, boxes, labels,
+                low=0.50, high=0.50,
+                return_matched_indices=True,
+            )
 
-            candidates = torch.cat((candidates, boxes))
-            assigned, encoded = _match(candidates, boxes, labels, low=0.50, high=0.50)
+            assigned, encoded, matched_gt_idx = _match(
+            candidates, boxes, labels, low=0.50, high=0.50,
+                return_matched_indices=True,
+            )
+
             selected = self._sample_rois(
                 features[image_index:image_index + 1], candidates, assigned
             )
@@ -279,10 +372,32 @@ class FasterRCNN(Sequential):
             roi_labels.append(assigned[selected])
             roi_targets.append(encoded[selected])
 
+            positive_selected = selected[assigned[selected] > 0]
+            mask_boxes.append(candidates[positive_selected])
+            mask_gt_indices.append(matched_gt_idx[positive_selected])
+            
+        mask_loss = features.sum() * 0.0
+
+        if any(len(boxes) for boxes in mask_boxes):
+            mask_features = self._pool(features, mask_boxes)
+            mask_logits = self.mask_head(mask_features)[:, 0]  # [P, pooled_h, pooled_w]
+
+            mask_targets = torch.cat([
+                build_mask_targets(
+                    boxes, gt_indices, target["masks"],
+                    output_size=mask_logits.shape[-2:],
+                )
+                for boxes, gt_indices, target in zip(mask_boxes, mask_gt_indices, targets)
+            ], dim=0).to(mask_logits)
+
+            assert mask_logits.shape == mask_targets.shape
+            mask_loss = F.binary_cross_entropy_with_logits(mask_logits, mask_targets)
+
         classes, offsets = self.roi_head(self._pool(features, sampled_boxes))
         labels = torch.cat(roi_labels)
         positive = labels > 0
         return {
+            "loss_mask": mask_loss,
             "loss_objectness": objectness_loss / len(targets),
             "loss_rpn_box_reg": rpn_box_loss / len(targets),
             "loss_classifier": F.cross_entropy(classes, labels) if labels.numel() else classes.sum(),

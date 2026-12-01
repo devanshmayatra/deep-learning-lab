@@ -1,0 +1,79 @@
+_wandb:
+    value:
+        cli_version: 0.31.2
+        e:
+            01a22aea-5216-71e2-a202-8c5e5537beb5:
+                codePath: /home/devansh/main/machine_learning/deep-learning-lab/DeepVisionLab/segmentation/semantic_segmentation_real.ipynb
+                codePathLocal: semantic_segmentation_real.ipynb
+                cpu:
+                    model: AMD Ryzen AI 9 HX 370 w/ Radeon 890M
+                cpu_count: 12
+                cpu_count_logical: 24
+                cudaVersion: "13.4"
+                disk:
+                    /:
+                        total: "1081101176832"
+                        used: "105425604608"
+                email: devanshm667@gmail.com
+                executable: /home/devansh/miniconda3/envs/nn/bin/python
+                git:
+                    commit: 5910b5eb5df781ea529fd635a7f8ba1c954ddb92
+                    remote: git@github.com:devanshmayatra/neural-networks-zero-to-hero.git
+                gpu: NVIDIA GeForce RTX 5070 Ti Laptop GPU
+                gpu_count: 1
+                gpu_nvidia:
+                    - architecture: Blackwell
+                      memoryTotal: "12820938752"
+                      name: NVIDIA GeForce RTX 5070 Ti Laptop GPU
+                      pciBusId: 00000000:64:00.0
+                      uuid: GPU-82c9a7c9-f28b-7acc-ae41-5b7e6debb6a6
+                host: Devansh
+                memory:
+                    total: "16300081152"
+                os: Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43
+                program: /home/devansh/main/machine_learning/deep-learning-lab/DeepVisionLab/segmentation/semantic_segmentation_real.ipynb
+                python: CPython 3.11.16
+                root: /home/devansh/main/machine_learning/deep-learning-lab/DeepVisionLab/segmentation
+                startedAt: "2026-11-30T05:25:29.224543Z"
+                writerId: 01a22aea-5216-71e2-a202-8c5e5537beb5
+        m: []
+        python_version: 3.11.16
+        t:
+            "1":
+                - 1
+                - 41
+            "2":
+                - 1
+                - 41
+            "3":
+                - 2
+                - 13
+                - 16
+                - 61
+            "4": 3.11.16
+            "5": 0.31.2
+            "8":
+                - 1
+                - 17
+            "12": 0.31.2
+            "13": linux-x86_64
+decoder:
+    value: stride4_skip
+encoder:
+    value: mininn_resnet34
+epochs:
+    value: 15
+ignore_index:
+    value: 255
+image_size:
+    value: 128
+initialization:
+    value: cifar100_epoch36
+learning_rate:
+    value: 0.0001
+seed:
+    value: 42
+train_batch_size:
+    value: 4
+val_batch_size:
+    value: 2

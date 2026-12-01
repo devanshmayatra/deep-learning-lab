@@ -1,0 +1,17 @@
+{
+  "os":  "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "python":  "CPython 3.11.16",
+  "startedAt":  "2026-11-30T02:37:30.752347Z",
+  "program":  "/home/devansh/main/machine_learning/deep-learning-lab/DeepVisionLab/segmentation/semantic_segmentation_real.ipynb",
+  "codePath":  "/home/devansh/main/machine_learning/deep-learning-lab/DeepVisionLab/segmentation/semantic_segmentation_real.ipynb",
+  "codePathLocal":  "semantic_segmentation_real.ipynb",
+  "git":  {
+    "remote":  "git@github.com:devanshmayatra/neural-networks-zero-to-hero.git",
+    "commit":  "5910b5eb5df781ea529fd635a7f8ba1c954ddb92"
+  },
+  "email":  "devanshm667@gmail.com",
+  "root":  "/home/devansh/main/machine_learning/deep-learning-lab/DeepVisionLab/segmentation",
+  "host":  "Devansh",
+  "executable":  "/home/devansh/miniconda3/envs/nn/bin/python",
+  "writerId":  "01a22a50-890b-7774-a1af-756c85431715"
+}
