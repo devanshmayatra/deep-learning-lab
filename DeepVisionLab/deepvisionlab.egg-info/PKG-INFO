@@ -1,0 +1,9 @@
+Metadata-Version: 2.4
+Name: deepvisionlab
+Version: 0.1.0
+Summary: PyTorch neural network and vision transformer building blocks
+Requires-Python: >=3.10
+Requires-Dist: torch
+Requires-Dist: torchvision
+Provides-Extra: logging
+Requires-Dist: tensorboard; extra == "logging"

@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "deepvisionlab"
+version = "0.1.0"
+description = "PyTorch neural network and vision transformer building blocks"
+requires-python = ">=3.10"
+dependencies = ["torch", "torchvision"]
+
+[project.optional-dependencies]
+logging = ["tensorboard"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["mininn", "mininn.*", "minitransformers", "minitransformers.*"]
+namespaces = false
