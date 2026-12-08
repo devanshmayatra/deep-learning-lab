@@ -31,6 +31,7 @@ Each results folder contains a README and a machine-readable `results.json`. The
 | [ResNet](DeepVisionLab/resnet/) | Residual networks, metrics, and TensorBoard runs | [Experiment results](DeepVisionLab/resnet/results/) |
 | [Transfer learning](DeepVisionLab/transfer_learning/) | ImageNet-pretrained ResNet fine-tuning | [Results and prediction examples](DeepVisionLab/transfer_learning/results/) |
 | [Object detection](DeepVisionLab/object_detection/) | Synthetic localization, Pascal VOC Faster R-CNN, and wheat detection | [Results and run peaks](DeepVisionLab/object_detection/results/) |
+| [Object tracking](DeepVisionLab/object_tracking/) | IoU association, constant-velocity tracking, and full-clip replay | [Results](DeepVisionLab/object_tracking/results/) |
 | [Segmentation](DeepVisionLab/segmentation/) | Synthetic masks, VOC semantic segmentation, and Penn–Fudan Mask R-CNN | [Results and run peaks](DeepVisionLab/segmentation/results/) |
 | [Model comparison](DeepVisionLab/model_comparison/) | Cross-model reports and figures | [Classification progress](DeepVisionLab/model_comparison/results/) |
 | [MiniNN](DeepVisionLab/mininn/) | Reusable neural network and detection components | [Verification results](DeepVisionLab/mininn/results/) |
@@ -44,6 +45,7 @@ Each results folder contains a README and a machine-readable `results.json`. The
 | Pascal VOC 2012 and 2007 | `DeepVisionLab/object_detection/data/` | torchvision downloads VOC 2012 train/validation and VOC 2007 test as needed. An existing extraction should have `VOCdevkit/VOC2012/` and `VOCdevkit/VOC2007/` under this directory. |
 | Global Wheat Detection | `DeepVisionLab/object_detection/data/global-wheat-detection/` | Extract the competition files here, including `train.csv`, `sample_submission.csv`, `train/`, and `test/`. |
 | Penn–Fudan pedestrians | `DeepVisionLab/segmentation/data/PennFudanPed/` | The instance segmentation notebook downloads and extracts the dataset as needed. VOC semantic segmentation uses the shared Pascal VOC directory above. |
+| Object tracking clips | `DeepVisionLab/object_tracking/data/` | Place the four local clips and the clip 4 manual annotations here. |
 
 Git ignores these dataset paths and the local model weights. Keep downloaded data and image annotations in the corresponding data directory.
 
