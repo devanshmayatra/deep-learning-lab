@@ -4,17 +4,18 @@ A notebook-based study of neural networks, from scalar backpropagation and chara
 
 The repository includes **MiniNN**, an educational library built with PyTorch tensor operations and autograd. I implement components, compare them with native PyTorch, and investigate how architecture and training choices affect results.
 
+My foundations follow Karpathy’s course and Michigan Online. The FPN Faster R-CNN, Mask R-CNN transfer, ViT ablations, BraTS, and EuroSAT are my own extensions.
+
+Separate project repositories: [BraTS 3D brain tumor segmentation](https://github.com/devanshmayatra/brain-tumor-segmentation-3d) and [EuroSAT ViT](https://github.com/devanshmayatra/eurostat-vit).
+
 ## Highlights
 
-- Built custom convolution, pooling, normalization, activation, dropout, Inception, and residual components.
-- Implemented Adam and AdamW, model/optimizer checkpoints, and learning-rate scheduling.
-- Checked outputs, gradients, BatchNorm statistics, and optimizer updates against native PyTorch.
-- Achieved **73.64% CIFAR-100 test accuracy** with a CIFAR-adapted ResNet-34 trained from scratch.
-- Evaluated calibration, class-level errors, inference latency, throughput, and GPU allocation.
-- Built grid-based detectors and Faster R-CNN in MiniNN. The 18-block ResNet-FPN trained from scratch reached **29.11% VOC07 mAP50** on the Pascal VOC 2007 test set.
-- Earlier CIFAR-10 experiments achieved **78.42% validation accuracy** with a custom CNN and **91.05% test accuracy** with an ImageNet-pretrained ResNet-18.
-
-Results across datasets and pretraining settings are separate experiments, not directly comparable scores.
+- **29.11% VOC07 mAP50** on the Pascal VOC 2007 test set with an 18-block ResNet-FPN Faster R-CNN trained from scratch in MiniNN.
+- **73.64% CIFAR-100 test accuracy** with a ResNet-34 trained from scratch. Validation ECE was **8.81%**, and mean batch-1 inference latency was **6.026 ms** on an NVIDIA RTX 5070 Ti Laptop GPU.
+- **70.28% Penn–Fudan test mask AP50** after transferring the VOC detector backbone into MiniNN Mask R-CNN, up from **57.38%** with scratch initialization on the same split.
+- Built convolution, pooling, normalization, activation, dropout, Inception and residual blocks, plus Adam and AdamW, model and optimizer checkpoints, and learning-rate scheduling.
+- Checked forward outputs, gradients, BatchNorm statistics, attention, and optimizer updates against PyTorch.
+- On CIFAR-10, the custom CNN reached **78.42% validation accuracy**, and the ImageNet-pretrained ResNet-18 reached **91.05% test accuracy**.
 
 ## Repository and Results
 
@@ -195,6 +196,8 @@ Targeted checks cover:
 - AdamW updates, learning-rate changes, and optimizer-state restoration.
 
 These checks support correctness on the tested cases; they are not a comprehensive automated test suite.
+
+I compared MiniTransformers self-attention with PyTorch’s `torch.nn.functional.scaled_dot_product_attention` on the same seeded random query, key, and value tensors. The maximum absolute error was **4.441 × 10⁻¹⁶** in float64 both with and without causal masking. [Executed attention check](DeepVisionLab/transformer/attention_from_scratch.ipynb)
 
 ## Earlier CIFAR-10 Work
 
