@@ -46,7 +46,7 @@ Each results folder contains a README and a machine-readable `results.json`. The
 |---|---|---|
 | Names | `data/names.txt` | Supply the names file for Makemore, recurrent name modeling, and character-transformer experiments. |
 | CIFAR-10 and CIFAR-100 | `data/cifar/` | The training notebooks use torchvision to download the datasets as needed. |
-| Pascal VOC 2012 and 2007 | `DeepVisionLab/object_detection/data/` | torchvision downloads VOC 2012 train/validation and VOC 2007 test as needed. An existing extraction should have `VOCdevkit/VOC2012/` and `VOCdevkit/VOC2007/` under this directory. |
+| Pascal VOC 2012 and 2007 | `data/voc/` | Shared by object detection, Mini-DETR, and segmentation. torchvision downloads VOC 2012 train/validation and VOC 2007 test as needed. An existing extraction should have `VOCdevkit/VOC2012/` and `VOCdevkit/VOC2007/` under this directory. |
 | Global Wheat Detection | `DeepVisionLab/object_detection/data/global-wheat-detection/` | Extract the competition files here, including `train.csv`, `sample_submission.csv`, `train/`, and `test/`. |
 | Penn–Fudan pedestrians | `DeepVisionLab/segmentation/data/PennFudanPed/` | The instance segmentation notebook downloads and extracts the dataset as needed. VOC semantic segmentation uses the shared Pascal VOC directory above. |
 | Object tracking clips | `DeepVisionLab/object_tracking/data/` | Place the four local clips and the clip 4 manual annotations here. |
@@ -288,7 +288,7 @@ Open a notebook from the JupyterLab file browser and run it with its containing 
 - Classification: start with the [MLP baseline](DeepVisionLab/mlp/mlp_baseline.ipynb) and [CNN baseline](DeepVisionLab/cnn/cnn_baseline.ipynb), then explore [Inception](DeepVisionLab/inception/mini_inception.ipynb), [ResNet](DeepVisionLab/resnet/residualnet.ipynb), or [transfer learning](DeepVisionLab/transfer_learning/transfer_learning.ipynb).
 - Detection: start with the [localization baseline](DeepVisionLab/object_detection/localization_baseline.ipynb), then follow the progression above.
 
-The CIFAR-10 ViT notebook opens the shared training set with downloads disabled. Populate the shared CIFAR directory with an earlier classification notebook first. The CIFAR-100 ViT notebook downloads into its own ignored `DeepVisionLab/transformer/data/` directory.
+The CIFAR-10 ViT notebook opens the shared training set with downloads disabled. Populate the shared CIFAR directory with an earlier classification notebook first. The CIFAR-100 ViT notebook uses the shared `data/cifar/` directory and downloads CIFAR-100 there as needed.
 
 Inspect the training histories from the repository root:
 
