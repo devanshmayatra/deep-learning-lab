@@ -26,7 +26,7 @@ Each results folder contains a README and a machine-readable `results.json`. The
 | [Micrograd](micrograd/) | Computation graphs and scalar backpropagation | [Results](micrograd/results/) |
 | [Makemore](makemore/) | Character-level language models and manual backpropagation | [Results](makemore/results/) |
 | [Recurrent networks](DeepVisionLab/rnn/) | RNN and LSTM mechanics, delayed recall, and name modeling | [Name modeling notebook](DeepVisionLab/rnn/rnn.ipynb) |
-| [Transformers](DeepVisionLab/transformer/) | Self-attention, character modeling, and CIFAR-10 Vision Transformers | [ViT notebook](DeepVisionLab/transformer/vit_from_scratch.ipynb) |
+| [Transformers](DeepVisionLab/transformer/) | Self-attention, character modeling, and Vision Transformers | [CIFAR-10](DeepVisionLab/transformer/vit_from_scratch.ipynb) · [CIFAR-100](DeepVisionLab/transformer/vit.ipynb) |
 | [MLP](DeepVisionLab/mlp/) | Fully connected image classifiers | [Results](DeepVisionLab/mlp/results/) |
 | [CNN](DeepVisionLab/cnn/) | CIFAR-10 convolutional baselines and component checks | [Results](DeepVisionLab/cnn/results/) |
 | [Inception](DeepVisionLab/inception/) | Inception implementations and experiments | [Experiment results](DeepVisionLab/inception/results/) |
@@ -224,6 +224,20 @@ The [attention notebook](DeepVisionLab/transformer/attention_from_scratch.ipynb)
 
 The four-block augmented checkpoint gained **4.70 percentage points** on the 10,000-image test set. Model depth and augmentation both differ between these runs.
 
+### CIFAR-100 Vision Transformers
+
+These from-scratch runs use 4 × 4 patches, width 192, six transformer blocks, and a 150-epoch budget. They hold out 5,000 training images for validation and select checkpoints before evaluating on the 10,000-image test set. The two-stage variant pools the 8 × 8 patch grid to 4 × 4 after the first three blocks. [CIFAR-100 ViT notebook](DeepVisionLab/transformer/vit.ipynb)
+
+| Model | Selected epoch | Validation accuracy | Test accuracy | Test loss |
+|---|---:|---:|---:|---:|
+| Flat ViT | 135 | 50.08% | 49.26% | 2.4185 |
+| Flat ViT + Mixup | 130 | 52.96% | 52.43% | 2.1168 |
+| Two-stage ViT + Mixup | 146 | 53.44% | **52.65%** | 2.1160 |
+
+### Related project: EuroSAT ViT
+
+The EuroSAT project uses this lab's MiniTransformers ViT and MiniNN training loop for 10-class satellite image classification. The scratch model reached **90.89% test accuracy**, and the ImageNet-21k-pretrained ViT-B/16 reached **98.37%** after fine-tuning on the same 2,700-image test split. The project provides its own data setup, split, training notebooks, and evaluation. [EuroSAT ViT repository](https://github.com/devanshmayatra/eurostat-vit)
+
 ## Fundamentals and Papers
 
 Practical exercises cover embedding/one-hot equivalence, shape reasoning, manual gradients, stable log-sum-exp and softmax in Python/Rust, PReLU gradients, initialization, and convolution arithmetic.
@@ -249,7 +263,7 @@ The local `deepvisionlab` package includes `mininn` and `minitransformers` and r
 python -m pip install -e "./DeepVisionLab[logging]"
 ```
 
-The `logging` extra installs TensorBoard. [Package configuration](DeepVisionLab/pyproject.toml)
+The `logging` extra installs TensorBoard. `VisionTransformer` accepts a square `image_size` that defaults to 32. The patch size must divide it evenly. The EuroSAT scratch notebook uses 64 × 64 inputs. [Package configuration](DeepVisionLab/pyproject.toml)
 
 ## Run the Notebooks
 
@@ -271,7 +285,7 @@ Open a notebook from the JupyterLab file browser and run it with its containing 
 - Classification: start with the [MLP baseline](DeepVisionLab/mlp/mlp_baseline.ipynb) and [CNN baseline](DeepVisionLab/cnn/cnn_baseline.ipynb), then explore [Inception](DeepVisionLab/inception/mini_inception.ipynb), [ResNet](DeepVisionLab/resnet/residualnet.ipynb), or [transfer learning](DeepVisionLab/transfer_learning/transfer_learning.ipynb).
 - Detection: start with the [localization baseline](DeepVisionLab/object_detection/localization_baseline.ipynb), then follow the progression above.
 
-The ViT notebook opens the local CIFAR-10 training set with downloads disabled. Populate the shared CIFAR directory with one of the earlier classification notebooks before running ViT.
+The CIFAR-10 ViT notebook opens the shared training set with downloads disabled. Populate the shared CIFAR directory with an earlier classification notebook first. The CIFAR-100 ViT notebook downloads into its own ignored `DeepVisionLab/transformer/data/` directory.
 
 Inspect the training histories from the repository root:
 
