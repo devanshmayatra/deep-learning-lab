@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "topic": "DeepVisionLab/neural_networks/model_comparison",
+  "title": "Model comparison results",
+  "sections": [
+    {
+      "title": "CIFAR-10 validation accuracy",
+      "notes_markdown": "These experiments use different architectures, training budgets, and preprocessing. The selected fine-tuned transfer model achieved 91.05% test accuracy. [Comparison notebook](../classification_results.ipynb) · [Original classification artifact](classification_progress.json)",
+      "tables": [
+        {
+          "columns": [
+            {
+              "key": "model",
+              "label": "Model",
+              "unit": null
+            },
+            {
+              "key": "validation_accuracy",
+              "label": "Validation accuracy",
+              "unit": "percent"
+            },
+            {
+              "key": "pretrained",
+              "label": "Pretrained",
+              "unit": null
+            }
+          ],
+          "rows": [
+            {
+              "model": "Two-block CNN + horizontal flips",
+              "validation_accuracy": 66.5,
+              "pretrained": false
+            },
+            {
+              "model": "Deeper residual CNN + crops + AdamW",
+              "validation_accuracy": 78.42,
+              "pretrained": false
+            },
+            {
+              "model": "ResNet-18 frozen backbone",
+              "validation_accuracy": 86.58,
+              "pretrained": true
+            },
+            {
+              "model": "ResNet-18 last stage fine-tuned",
+              "validation_accuracy": 91.36,
+              "pretrained": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "metric": "selected_transfer_test_accuracy",
+      "value": 91.05,
+      "unit": "percent"
+    }
+  ],
+  "source_artifacts": {
+    "classification_progress.json": {
+      "experiments": [
+        {
+          "name": "Two-block CNN\n+ horizontal flips",
+          "validation_accuracy": 66.5,
+          "pretrained": false
+        },
+        {
+          "name": "Deeper residual CNN\n+ crops + AdamW",
+          "validation_accuracy": 78.42,
+          "pretrained": false
+        },
+        {
+          "name": "ResNet-18\nfrozen backbone",
+          "validation_accuracy": 86.58,
+          "pretrained": true
+        },
+        {
+          "name": "ResNet-18\nlast stage fine-tuned",
+          "validation_accuracy": 91.36,
+          "pretrained": true
+        }
+      ],
+      "selected_transfer_model_test_accuracy": 91.05,
+      "note": "Individual experiments with different architectures, training budgets, and preprocessing; not a controlled ablation."
+    }
+  }
+}

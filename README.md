@@ -19,6 +19,8 @@ Separate project repositories: [BraTS 3D brain tumor segmentation](https://githu
 
 ## Repository and Results
 
+The four source folders in `DeepVisionLab/` are `mininn/`, `minitransformers/`, `neural_networks/`, and `transformers/`. Neural network experiments are grouped by topic. Transformer experiments are grouped under classifier, detection, and segmentation.
+
 Each results folder contains a README and a machine-readable `results.json`. The JSON includes named sections, numeric table rows, and individual observations. Percentage values use a 0–100 scale, and missing table values are `null`. Existing experiment artifacts remain available alongside the exports.
 
 | Location | Contents | Results |
@@ -26,19 +28,19 @@ Each results folder contains a README and a machine-readable `results.json`. The
 | [Fundamentals](basics/) | Convolution, embeddings, gradients, initialization, and numerical stability | [Exercise results](basics/results/) |
 | [Micrograd](micrograd/) | Computation graphs and scalar backpropagation | [Results](micrograd/results/) |
 | [Makemore](makemore/) | Character-level language models and manual backpropagation | [Results](makemore/results/) |
-| [Recurrent networks](DeepVisionLab/rnn/) | RNN and LSTM mechanics, delayed recall, and name modeling | [Name modeling notebook](DeepVisionLab/rnn/rnn.ipynb) |
-| [Transformers](DeepVisionLab/transformer/) | Self-attention, character modeling, and Vision Transformers | [CIFAR-10](DeepVisionLab/transformer/vit_from_scratch.ipynb) · [CIFAR-100](DeepVisionLab/transformer/vit.ipynb) |
-| [MLP](DeepVisionLab/mlp/) | Fully connected image classifiers | [Results](DeepVisionLab/mlp/results/) |
-| [CNN](DeepVisionLab/cnn/) | CIFAR-10 convolutional baselines and component checks | [Results](DeepVisionLab/cnn/results/) |
-| [Inception](DeepVisionLab/inception/) | Inception implementations and experiments | [Experiment results](DeepVisionLab/inception/results/) |
-| [ResNet](DeepVisionLab/resnet/) | Residual networks, metrics, and TensorBoard runs | [Experiment results](DeepVisionLab/resnet/results/) |
-| [Transfer learning](DeepVisionLab/transfer_learning/) | ImageNet-pretrained ResNet fine-tuning | [Results and prediction examples](DeepVisionLab/transfer_learning/results/) |
-| [Object detection](DeepVisionLab/object_detection/) | Synthetic localization, Pascal VOC Faster R-CNN, and wheat detection | [Results and run peaks](DeepVisionLab/object_detection/results/) |
-| [Object tracking](DeepVisionLab/object_tracking/) | IoU association, constant-velocity tracking, and full-clip replay | [Results](DeepVisionLab/object_tracking/results/) |
-| [Segmentation](DeepVisionLab/segmentation/) | Synthetic masks, VOC semantic segmentation, and Penn–Fudan Mask R-CNN | [Results and run peaks](DeepVisionLab/segmentation/results/) |
-| [Model comparison](DeepVisionLab/model_comparison/) | Cross-model reports and figures | [Classification progress](DeepVisionLab/model_comparison/results/) |
+| [Recurrent networks](DeepVisionLab/neural_networks/rnn/) | RNN and LSTM mechanics, delayed recall, and name modeling | [Name modeling notebook](DeepVisionLab/neural_networks/rnn/rnn.ipynb) |
+| [Transformers](DeepVisionLab/transformers/) | Self-attention, character modeling, and Vision Transformers | [CIFAR-10](DeepVisionLab/transformers/classifier/vit_from_scratch.ipynb) · [CIFAR-100](DeepVisionLab/transformers/classifier/vit.ipynb) |
+| [MLP](DeepVisionLab/neural_networks/mlp/) | Fully connected image classifiers | [Results](DeepVisionLab/neural_networks/mlp/results/) |
+| [CNN](DeepVisionLab/neural_networks/cnn/) | CIFAR-10 convolutional baselines and component checks | [Results](DeepVisionLab/neural_networks/cnn/results/) |
+| [Inception](DeepVisionLab/neural_networks/inception/) | Inception implementations and experiments | [Experiment results](DeepVisionLab/neural_networks/inception/results/) |
+| [ResNet](DeepVisionLab/neural_networks/resnet/) | Residual networks, metrics, and TensorBoard runs | [Experiment results](DeepVisionLab/neural_networks/resnet/results/) |
+| [Transfer learning](DeepVisionLab/neural_networks/transfer_learning/) | ImageNet-pretrained ResNet fine-tuning | [Results and prediction examples](DeepVisionLab/neural_networks/transfer_learning/results/) |
+| [Object detection](DeepVisionLab/neural_networks/object_detection/) | Synthetic localization, Pascal VOC Faster R-CNN, and wheat detection | [Results and run peaks](DeepVisionLab/neural_networks/object_detection/results/) |
+| [Object tracking](DeepVisionLab/neural_networks/object_tracking/) | IoU association, constant-velocity tracking, and full-clip replay | [Results](DeepVisionLab/neural_networks/object_tracking/results/) |
+| [Segmentation](DeepVisionLab/neural_networks/segmentation/) | Synthetic masks, VOC semantic segmentation, and Penn–Fudan Mask R-CNN | [Results and run peaks](DeepVisionLab/neural_networks/segmentation/results/) |
+| [Model comparison](DeepVisionLab/neural_networks/model_comparison/) | Cross-model reports and figures | [Classification progress](DeepVisionLab/neural_networks/model_comparison/results/) |
 | [MiniNN](DeepVisionLab/mininn/) | Reusable neural network and detection components | [Verification results](DeepVisionLab/mininn/results/) |
-| [MiniTransformers](DeepVisionLab/minitransformers/) | Self-attention, transformer blocks, and a Vision Transformer | [Attention notebook](DeepVisionLab/transformer/attention_from_scratch.ipynb) |
+| [MiniTransformers](DeepVisionLab/minitransformers/) | Self-attention, transformer blocks, and a Vision Transformer | [Attention notebook](DeepVisionLab/transformers/classifier/attention_from_scratch.ipynb) |
 
 ## Datasets
 
@@ -47,9 +49,9 @@ Each results folder contains a README and a machine-readable `results.json`. The
 | Names | `data/names.txt` | Supply the names file for Makemore, recurrent name modeling, and character-transformer experiments. |
 | CIFAR-10 and CIFAR-100 | `data/cifar/` | The training notebooks use torchvision to download the datasets as needed. |
 | Pascal VOC 2012 and 2007 | `data/voc/` | Shared by object detection, Mini-DETR, and segmentation. torchvision downloads VOC 2012 train/validation and VOC 2007 test as needed. An existing extraction should have `VOCdevkit/VOC2012/` and `VOCdevkit/VOC2007/` under this directory. |
-| Global Wheat Detection | `DeepVisionLab/object_detection/data/global-wheat-detection/` | Extract the competition files here, including `train.csv`, `sample_submission.csv`, `train/`, and `test/`. |
-| Penn–Fudan pedestrians | `DeepVisionLab/segmentation/data/PennFudanPed/` | The instance segmentation notebook downloads and extracts the dataset as needed. VOC semantic segmentation uses the shared Pascal VOC directory above. |
-| Object tracking clips | `DeepVisionLab/object_tracking/data/` | Place the four local clips and the clip 4 manual annotations here. |
+| Global Wheat Detection | `DeepVisionLab/neural_networks/object_detection/data/global-wheat-detection/` | Extract the competition files here, including `train.csv`, `sample_submission.csv`, `train/`, and `test/`. |
+| Penn–Fudan pedestrians | `data/penn_fudan/PennFudanPed/` | Shared by neural network and transformer segmentation. The Penn–Fudan instance segmentation notebook downloads and extracts it as needed. |
+| Object tracking clips | `DeepVisionLab/neural_networks/object_tracking/data/` | Place the four local clips and the clip 4 manual annotations here. |
 
 Git ignores these dataset paths and the local model weights. Keep downloaded data and image annotations in the corresponding data directory.
 
@@ -64,7 +66,7 @@ Both architecture families were trained from scratch using 45,000 training image
 
 These compare complete configurations with different capacities and training settings. Higher accuracy does not necessarily imply lower NLL.
 
-![Final test accuracy](DeepVisionLab/model_comparison/figures/inception_resnet_final_test_accuracy.png)
+![Final test accuracy](DeepVisionLab/neural_networks/model_comparison/figures/inception_resnet_final_test_accuracy.png)
 
 ### Selected ResNet-34 Configuration
 
@@ -81,7 +83,7 @@ These compare complete configurations with different capacities and training set
 
 Experiments explored ResNet-18/34, Adam/AdamW, augmentation, ReLU/SiLU, learning-rate schedules, weight decay, and label smoothing. The best recorded ResNet-18 configuration reached **72.18% validation accuracy**.
 
-![Training curves](DeepVisionLab/resnet/figures/resnet34_label_smoothing_training_curves.png)
+![Training curves](DeepVisionLab/neural_networks/resnet/figures/resnet34_label_smoothing_training_curves.png)
 
 Training loss uses smoothed targets; validation loss uses ordinary cross-entropy. Their difference is not a direct train–validation loss gap.
 
@@ -119,13 +121,13 @@ Timing used 20 warm-up passes, 100 measured passes, and CUDA synchronization. In
 
 At batch size 32, peak PyTorch allocation was **2,590.78 MiB**, with **162.00 MiB** above the warmed baseline. Other live tensors contribute to these measurements; they are not isolated model-memory requirements.
 
-![Accuracy versus throughput](DeepVisionLab/model_comparison/figures/inception_resnet_accuracy_vs_throughput.png)
+![Accuracy versus throughput](DeepVisionLab/neural_networks/model_comparison/figures/inception_resnet_accuracy_vs_throughput.png)
 
 Inception and ResNet benchmarks were collected in separate sessions. This is a descriptive comparison rather than a controlled performance study.
 
 ## Object Detection
 
-The notebooks progress from [bounding-box conversions and IoU](DeepVisionLab/object_detection/localization_baseline.ipynb) through [single-object localization](DeepVisionLab/object_detection/single_object_localization.ipynb) and [synthetic multi-object detection](DeepVisionLab/object_detection/multi_object_detection.ipynb) to [Pascal VOC 2012](DeepVisionLab/object_detection/real_images_two_class_baseline.ipynb). The VOC notebook starts with cats and dogs, then expands to all 20 classes.
+The notebooks progress from [bounding-box conversions and IoU](DeepVisionLab/neural_networks/object_detection/localization_baseline.ipynb) through [single-object localization](DeepVisionLab/neural_networks/object_detection/single_object_localization.ipynb) and [synthetic multi-object detection](DeepVisionLab/neural_networks/object_detection/multi_object_detection.ipynb) to [Pascal VOC 2012](DeepVisionLab/neural_networks/object_detection/real_images_two_class_baseline.ipynb). The VOC notebook starts with cats and dogs, then expands to all 20 classes.
 
 | Experiment | Split | Recorded result |
 |---|---|---:|
@@ -137,11 +139,11 @@ The notebooks progress from [bounding-box conversions and IoU](DeepVisionLab/obj
 
 The VOC experiments use 5,717 official training images and split the official validation set with seed 42 into 2,911 tuning images and 2,912 held-out images. The 20-class rows report the best validation checkpoints. mAP50 averages per-class average precision at an IoU threshold of 0.50.
 
-The 20-class notebook compares box coverage, score ranking, and the effect of non-maximum suppression. [Synthetic validation predictions](DeepVisionLab/object_detection/figures/multi_object_validation_predictions.png.png) illustrate the grid detector on generated examples.
+The 20-class notebook compares box coverage, score ranking, and the effect of non-maximum suppression. [Synthetic validation predictions](DeepVisionLab/neural_networks/object_detection/figures/multi_object_validation_predictions.png.png) illustrate the grid detector on generated examples.
 
 ### Faster R-CNN on Pascal VOC
 
-The [two-stage implementation notebook](DeepVisionLab/object_detection/rcnn.ipynb) develops region proposals and RoI classification and refinement. The [Faster R-CNN experiments notebook](DeepVisionLab/object_detection/voc20_torchvision_fasterrcnn.ipynb) trains MiniNN detectors from scratch and evaluates a COCO-pretrained torchvision reference fine-tuned on VOC.
+The [two-stage implementation notebook](DeepVisionLab/neural_networks/object_detection/rcnn.ipynb) develops region proposals and RoI classification and refinement. The [Faster R-CNN experiments notebook](DeepVisionLab/neural_networks/object_detection/voc20_torchvision_fasterrcnn.ipynb) trains MiniNN detectors from scratch and evaluates a COCO-pretrained torchvision reference fine-tuned on VOC.
 
 | Detector | VOC 2007 test mAP50, 11-point | VOC 2007 test mAP50, all-points |
 |---|---:|---:|
@@ -153,18 +155,18 @@ The 18-block model trained for 60 epochs at 256 × 256 with AdamW and cosine dec
 
 ### Global Wheat Detection
 
-The [wheat notebook](DeepVisionLab/object_detection/kaggle_global_wheat_detection.ipynb) loads bounding boxes from the competition CSV, fine-tunes a torchvision detector, and writes a local submission CSV.
+The [wheat notebook](DeepVisionLab/neural_networks/object_detection/kaggle_global_wheat_detection.ipynb) loads bounding boxes from the competition CSV, fine-tunes a torchvision detector, and writes a local submission CSV.
 
 ## Object Tracking
 
-The tracker replays four local clips containing **2,452 frames**. It feeds the same Faster R-CNN detections to last-box greedy matching, constant-velocity greedy matching, and constant-velocity global assignment. On ten manually annotated frames, all three methods kept both cat IDs stable. The full clips report ID creation and recovery counts. [Tracking results](DeepVisionLab/object_tracking/results/)
+The tracker replays four local clips containing **2,452 frames**. It feeds the same Faster R-CNN detections to last-box greedy matching, constant-velocity greedy matching, and constant-velocity global assignment. On ten manually annotated frames, all three methods kept both cat IDs stable. The full clips report ID creation and recovery counts. [Tracking results](DeepVisionLab/neural_networks/object_tracking/results/)
 
 ## Segmentation
 
 - **Pascal VOC 2012 semantic segmentation.** The CIFAR-100-initialized MiniNN ResNet-34 with a skip connection and weighted cross-entropy peaked at **25.24% validation mIoU**.
 - **Penn–Fudan instance segmentation.** On the same 25-image test split, MiniNN mask AP50 was **57.38%** from scratch and **70.28%** with a VOC detector backbone. COCO-pretrained torchvision Mask R-CNN reached **89.35%** mask AP50.
 
-The [segmentation results](DeepVisionLab/segmentation/results/) include box AP, mask AP75, and the validation peaks used for model selection.
+The [segmentation results](DeepVisionLab/neural_networks/segmentation/results/) include box AP, mask AP75, and the validation peaks used for model selection.
 
 ## MiniNN
 
@@ -197,7 +199,7 @@ Targeted checks cover:
 
 These checks support correctness on the tested cases; they are not a comprehensive automated test suite.
 
-I compared MiniTransformers self-attention with PyTorch’s `torch.nn.functional.scaled_dot_product_attention` on the same seeded random query, key, and value tensors. The maximum absolute error was **4.441 × 10⁻¹⁶** in float64 both with and without causal masking. [Executed attention check](DeepVisionLab/transformer/attention_from_scratch.ipynb)
+I compared MiniTransformers self-attention with PyTorch’s `torch.nn.functional.scaled_dot_product_attention` on the same seeded random query, key, and value tensors. The maximum absolute error was **4.441 × 10⁻¹⁶** in float64 both with and without causal masking. [Executed attention check](DeepVisionLab/transformers/classifier/attention_from_scratch.ipynb)
 
 ## Earlier CIFAR-10 Work
 
@@ -216,9 +218,9 @@ Detailed earlier experiments remain in the notebooks.
 
 ## Sequence Models and Vision Transformers
 
-The [recurrent name-modeling notebook](DeepVisionLab/rnn/rnn.ipynb) uses a seed-42 split of 26,544 training and 2,950 validation names after deduplication. Recorded validation NLL was **2.4607** for the bigram baseline, **2.1793** for the RNN, and **2.1208** for the LSTM. The recurrent models ran for five epochs. The [recurrent mechanics notebook](DeepVisionLab/rnn/rnn_from_scratch.ipynb) covers delayed recall.
+The [recurrent name-modeling notebook](DeepVisionLab/neural_networks/rnn/rnn.ipynb) uses a seed-42 split of 26,544 training and 2,950 validation names after deduplication. Recorded validation NLL was **2.4607** for the bigram baseline, **2.1793** for the RNN, and **2.1208** for the LSTM. The recurrent models ran for five epochs. The [recurrent mechanics notebook](DeepVisionLab/neural_networks/rnn/rnn_from_scratch.ipynb) covers delayed recall.
 
-The [attention notebook](DeepVisionLab/transformer/attention_from_scratch.ipynb) builds self-attention and a character transformer. The [ViT notebook](DeepVisionLab/transformer/vit_from_scratch.ipynb) uses MiniTransformers to compare CIFAR-10 classifiers with 8 × 8 patches.
+The [attention notebook](DeepVisionLab/transformers/classifier/attention_from_scratch.ipynb) builds self-attention and a character transformer. The [ViT notebook](DeepVisionLab/transformers/classifier/vit_from_scratch.ipynb) uses MiniTransformers to compare CIFAR-10 classifiers with 8 × 8 patches.
 
 | CIFAR-10 ViT | Selected epoch | Validation accuracy | Test accuracy |
 |---|---:|---:|---:|
@@ -229,7 +231,7 @@ The four-block augmented checkpoint gained **4.70 percentage points** on the 10,
 
 ### CIFAR-100 Vision Transformers
 
-These from-scratch runs use 4 × 4 patches, width 192, six transformer blocks, and a 150-epoch budget. They hold out 5,000 training images for validation and select checkpoints before evaluating on the 10,000-image test set. The two-stage variant pools the 8 × 8 patch grid to 4 × 4 after the first three blocks. [CIFAR-100 ViT notebook](DeepVisionLab/transformer/vit.ipynb)
+These from-scratch runs use 4 × 4 patches, width 192, six transformer blocks, and a 150-epoch budget. They hold out 5,000 training images for validation and select checkpoints before evaluating on the 10,000-image test set. The two-stage variant pools the 8 × 8 patch grid to 4 × 4 after the first three blocks. [CIFAR-100 ViT notebook](DeepVisionLab/transformers/classifier/vit.ipynb)
 
 | Model | Selected epoch | Validation accuracy | Test accuracy | Test loss |
 |---|---:|---:|---:|---:|
@@ -277,23 +279,23 @@ From the repository root in Bash or WSL:
 ```bash
 export PYTHONPATH="$PWD/DeepVisionLab${PYTHONPATH:+:$PYTHONPATH}"
 mkdir -p data/cifar
-mkdir -p DeepVisionLab/{cnn,inception,transfer_learning}/checkpoints
-mkdir -p DeepVisionLab/resnet/checkpoints/{resnet18,resnet34}
-mkdir -p DeepVisionLab/object_detection/checkpoints/{voc_cat_dog,voc20}
+mkdir -p DeepVisionLab/neural_networks/{cnn,inception,transfer_learning}/checkpoints
+mkdir -p DeepVisionLab/neural_networks/resnet/checkpoints/{resnet18,resnet34}
+mkdir -p DeepVisionLab/neural_networks/object_detection/checkpoints/{voc_cat_dog,voc20}
 jupyter lab
 ```
 
 Open a notebook from the JupyterLab file browser and run it with its containing folder as the kernel working directory. Run cells in order to build the datasets and models before evaluation. Checkpoint-dependent cells need the matching local weights, which are produced by the corresponding training cells.
 
-- Classification: start with the [MLP baseline](DeepVisionLab/mlp/mlp_baseline.ipynb) and [CNN baseline](DeepVisionLab/cnn/cnn_baseline.ipynb), then explore [Inception](DeepVisionLab/inception/mini_inception.ipynb), [ResNet](DeepVisionLab/resnet/residualnet.ipynb), or [transfer learning](DeepVisionLab/transfer_learning/transfer_learning.ipynb).
-- Detection: start with the [localization baseline](DeepVisionLab/object_detection/localization_baseline.ipynb), then follow the progression above.
+- Classification: start with the [MLP baseline](DeepVisionLab/neural_networks/mlp/mlp_baseline.ipynb) and [CNN baseline](DeepVisionLab/neural_networks/cnn/cnn_baseline.ipynb), then explore [Inception](DeepVisionLab/neural_networks/inception/mini_inception.ipynb), [ResNet](DeepVisionLab/neural_networks/resnet/residualnet.ipynb), or [transfer learning](DeepVisionLab/neural_networks/transfer_learning/transfer_learning.ipynb).
+- Detection: start with the [localization baseline](DeepVisionLab/neural_networks/object_detection/localization_baseline.ipynb), then follow the progression above.
 
 The CIFAR-10 ViT notebook opens the shared training set with downloads disabled. Populate the shared CIFAR directory with an earlier classification notebook first. The CIFAR-100 ViT notebook uses the shared `data/cifar/` directory and downloads CIFAR-100 there as needed.
 
 Inspect the training histories from the repository root:
 
 ```bash
-tensorboard --logdir_spec=resnet:DeepVisionLab/resnet/runs,detection:DeepVisionLab/object_detection/runs,segmentation:DeepVisionLab/segmentation/runs,vit:DeepVisionLab/transformer/runs
+tensorboard --logdir_spec=resnet:DeepVisionLab/neural_networks/resnet/runs,detection:DeepVisionLab/neural_networks/object_detection/runs,segmentation:DeepVisionLab/neural_networks/segmentation/runs,vit:DeepVisionLab/transformers/classifier/runs
 ```
 
 ### Checkpoints

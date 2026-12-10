@@ -1,0 +1,239 @@
+{
+  "schema_version": 1,
+  "topic": "DeepVisionLab/neural_networks/object_tracking",
+  "title": "Object tracking results",
+  "sections": [
+    {
+      "title": "Full-clip replay",
+      "notes_markdown": "Processed all 2,452 frames across four clips on CUDA. The detector was torchvision Faster R-CNN ResNet-50 FPN with COCO_V1 weights. Frames were resized to a maximum long edge of 1333 pixels before detection. Each method used the same boxes, an IoU threshold of 0.50, and up to one missed frame. The clips have no full identity annotations. IDs created and recoveries describe tracker behavior and cannot establish tracking accuracy.",
+      "tables": [
+        {
+          "columns": [
+            {
+              "key": "clip",
+              "label": "Clip",
+              "unit": null
+            },
+            {
+              "key": "class",
+              "label": "Class filter",
+              "unit": null
+            },
+            {
+              "key": "threshold",
+              "label": "Score cutoff",
+              "unit": null
+            },
+            {
+              "key": "frames",
+              "label": "Frames",
+              "unit": null
+            },
+            {
+              "key": "detections",
+              "label": "Detections",
+              "unit": null
+            },
+            {
+              "key": "empty_frames",
+              "label": "Frames without detections",
+              "unit": null
+            }
+          ],
+          "rows": [
+            {
+              "clip": "clip.mp4",
+              "class": "All",
+              "threshold": 0.5,
+              "frames": 977,
+              "detections": 1918,
+              "empty_frames": 22
+            },
+            {
+              "clip": "clip_2.mp4",
+              "class": "All",
+              "threshold": 0.5,
+              "frames": 1062,
+              "detections": 1853,
+              "empty_frames": 15
+            },
+            {
+              "clip": "clip_3.mp4",
+              "class": "cat",
+              "threshold": 0.75,
+              "frames": 258,
+              "detections": 272,
+              "empty_frames": 0
+            },
+            {
+              "clip": "clip_4.mp4",
+              "class": "cat",
+              "threshold": 0.5,
+              "frames": 155,
+              "detections": 132,
+              "empty_frames": 38
+            }
+          ]
+        },
+        {
+          "columns": [
+            {
+              "key": "clip",
+              "label": "Clip",
+              "unit": null
+            },
+            {
+              "key": "method",
+              "label": "Association",
+              "unit": null
+            },
+            {
+              "key": "ids_created",
+              "label": "IDs created",
+              "unit": null
+            },
+            {
+              "key": "recoveries",
+              "label": "Recoveries after a miss",
+              "unit": null
+            }
+          ],
+          "rows": [
+            {
+              "clip": "clip.mp4",
+              "method": "Last box + greedy",
+              "ids_created": 112,
+              "recoveries": 15
+            },
+            {
+              "clip": "clip.mp4",
+              "method": "Motion + greedy",
+              "ids_created": 113,
+              "recoveries": 15
+            },
+            {
+              "clip": "clip.mp4",
+              "method": "Motion + global",
+              "ids_created": 115,
+              "recoveries": 15
+            },
+            {
+              "clip": "clip_2.mp4",
+              "method": "Last box + greedy",
+              "ids_created": 291,
+              "recoveries": 89
+            },
+            {
+              "clip": "clip_2.mp4",
+              "method": "Motion + greedy",
+              "ids_created": 304,
+              "recoveries": 86
+            },
+            {
+              "clip": "clip_2.mp4",
+              "method": "Motion + global",
+              "ids_created": 301,
+              "recoveries": 86
+            },
+            {
+              "clip": "clip_3.mp4",
+              "method": "Last box + greedy",
+              "ids_created": 6,
+              "recoveries": 1
+            },
+            {
+              "clip": "clip_3.mp4",
+              "method": "Motion + greedy",
+              "ids_created": 9,
+              "recoveries": 1
+            },
+            {
+              "clip": "clip_3.mp4",
+              "method": "Motion + global",
+              "ids_created": 9,
+              "recoveries": 1
+            },
+            {
+              "clip": "clip_4.mp4",
+              "method": "Last box + greedy",
+              "ids_created": 17,
+              "recoveries": 1
+            },
+            {
+              "clip": "clip_4.mp4",
+              "method": "Motion + greedy",
+              "ids_created": 17,
+              "recoveries": 1
+            },
+            {
+              "clip": "clip_4.mp4",
+              "method": "Motion + global",
+              "ids_created": 17,
+              "recoveries": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Manual association check",
+      "notes_markdown": "This replay feeds the same two hand-labeled boxes from frames 20–29 of clip 4 to each tracker. It measures association over those ten frames independently of detector misses. The synthetic checks passed for assignment, crossing, short-gap recovery, expiry, and class gating.",
+      "tables": [
+        {
+          "columns": [
+            {
+              "key": "method",
+              "label": "Association",
+              "unit": null
+            },
+            {
+              "key": "dark_cat_changes",
+              "label": "Dark cat ID changes",
+              "unit": null
+            },
+            {
+              "key": "white_black_cat_changes",
+              "label": "White-and-black cat ID changes",
+              "unit": null
+            }
+          ],
+          "rows": [
+            {
+              "method": "Last box + greedy",
+              "dark_cat_changes": 0,
+              "white_black_cat_changes": 0
+            },
+            {
+              "method": "Motion + greedy",
+              "dark_cat_changes": 0,
+              "white_black_cat_changes": 0
+            },
+            {
+              "method": "Motion + global",
+              "dark_cat_changes": 0,
+              "white_black_cat_changes": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "metric": "total_frames",
+      "value": 2452,
+      "unit": "frames"
+    },
+    {
+      "metric": "manual_frames",
+      "value": 10,
+      "unit": "frames"
+    },
+    {
+      "metric": "synthetic_checks_passed",
+      "value": true,
+      "unit": null
+    }
+  ],
+  "source_artifacts": {}
+}

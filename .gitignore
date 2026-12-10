@@ -6,3 +6,4 @@
 **/data/
 *.xml
 **/data_1/
+/.build-artifacts/

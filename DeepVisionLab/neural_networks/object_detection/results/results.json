@@ -1,0 +1,245 @@
+{
+  "schema_version": 1,
+  "topic": "DeepVisionLab/neural_networks/object_detection",
+  "title": "Object detection results",
+  "sections": [
+    {
+      "title": "Saved evaluations",
+      "notes_markdown": "[Single-object localization](../single_object_localization.ipynb) · [Synthetic multi-object detection](../multi_object_detection.ipynb) · [VOC grid detectors](../real_images_two_class_baseline.ipynb)\n\n\nThe Faster R-CNN scores use the notebook's 4,952-image VOC 2007 test evaluation. The [wheat notebook](../kaggle_global_wheat_detection.ipynb) records local submission generation. [Faster R-CNN experiments](../voc20_torchvision_fasterrcnn.ipynb)",
+      "tables": [
+        {
+          "columns": [
+            {
+              "key": "experiment",
+              "label": "Experiment",
+              "unit": null
+            },
+            {
+              "key": "evaluation_split",
+              "label": "Evaluation split",
+              "unit": null
+            },
+            {
+              "key": "metric",
+              "label": "Metric",
+              "unit": null
+            },
+            {
+              "key": "mean_iou",
+              "label": "Mean IoU",
+              "unit": null
+            },
+            {
+              "key": "f1",
+              "label": "F1",
+              "unit": "percent"
+            },
+            {
+              "key": "score_cutoff",
+              "label": "Score cutoff",
+              "unit": null
+            }
+          ],
+          "rows": [
+            {
+              "experiment": "Synthetic single-object localization",
+              "evaluation_split": "Validation",
+              "metric": "Mean IoU",
+              "mean_iou": 0.7296,
+              "f1": null,
+              "score_cutoff": null
+            },
+            {
+              "experiment": "Synthetic multi-object detector, strided convolutional head",
+              "evaluation_split": "Held-out synthetic test",
+              "metric": "F1",
+              "mean_iou": null,
+              "f1": 62.68,
+              "score_cutoff": null
+            },
+            {
+              "experiment": "VOC cats and dogs, 128 × 128",
+              "evaluation_split": "Held-out half of VOC 2012 validation",
+              "metric": "F1",
+              "mean_iou": null,
+              "f1": 12.29,
+              "score_cutoff": 0.28
+            }
+          ]
+        },
+        {
+          "columns": [
+            {
+              "key": "faster_r_cnn_model",
+              "label": "Faster R-CNN model",
+              "unit": null
+            },
+            {
+              "key": "voc_2007_test_map50_11_point",
+              "label": "VOC 2007 test mAP50, 11-point",
+              "unit": "percent"
+            },
+            {
+              "key": "voc_2007_test_map50_all_points",
+              "label": "VOC 2007 test mAP50, all-points",
+              "unit": "percent"
+            }
+          ],
+          "rows": [
+            {
+              "faster_r_cnn_model": "MiniNN 12-block ResNet, flip + crop",
+              "voc_2007_test_map50_11_point": 19.1889,
+              "voc_2007_test_map50_all_points": 15.8916
+            },
+            {
+              "faster_r_cnn_model": "MiniNN 18-block ResNet-FPN, flip + crop, epoch 57 of 60",
+              "voc_2007_test_map50_11_point": 29.1054,
+              "voc_2007_test_map50_all_points": 26.9565
+            },
+            {
+              "faster_r_cnn_model": "torchvision ResNet-50 FPN v2, COCO-pretrained and fine-tuned with flip + crop",
+              "voc_2007_test_map50_11_point": 70.1774,
+              "voc_2007_test_map50_all_points": 72.0993
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Local training logs",
+      "notes_markdown": "The table shows the highest scalar recorded for each run under `runs/`. Logged steps follow the writer's step counter, which can repeat across restarted event files. Proposal recall measures region proposals and uses a separate metric from detector mAP50.",
+      "tables": [
+        {
+          "columns": [
+            {
+              "key": "tensorboard_run",
+              "label": "TensorBoard run",
+              "unit": null
+            },
+            {
+              "key": "validation_metric",
+              "label": "Validation metric",
+              "unit": null
+            },
+            {
+              "key": "peak",
+              "label": "Peak",
+              "unit": "percent"
+            },
+            {
+              "key": "logged_step",
+              "label": "Logged step",
+              "unit": null
+            }
+          ],
+          "rows": [
+            {
+              "tensorboard_run": "resnet_12block_adam_cosine_detector",
+              "validation_metric": "mAP50",
+              "peak": 16.41,
+              "logged_step": 29
+            },
+            {
+              "tensorboard_run": "resnet_12block_adamw_detector",
+              "validation_metric": "mAP50",
+              "peak": 16.99,
+              "logged_step": 25
+            },
+            {
+              "tensorboard_run": "resnet_12block_detector",
+              "validation_metric": "mAP50",
+              "peak": 16.28,
+              "logged_step": 26
+            },
+            {
+              "tensorboard_run": "voc20_grid8_128px_adam_bs32_ep10",
+              "validation_metric": "mAP50",
+              "peak": 3.88,
+              "logged_step": 5
+            },
+            {
+              "tensorboard_run": "voc20_grid_128px_adam_bs32_ep10",
+              "validation_metric": "mAP50",
+              "peak": 4.46,
+              "logged_step": 7
+            },
+            {
+              "tensorboard_run": "voc20_mini_frcnn_joint_scratch_20261124_062541",
+              "validation_metric": "mAP50",
+              "peak": 13.1,
+              "logged_step": 25
+            },
+            {
+              "tensorboard_run": "voc20_mini_frcnn_resnet_12block_fpn_adamw_cosine_256",
+              "validation_metric": "mAP50",
+              "peak": 18.35,
+              "logged_step": 26
+            },
+            {
+              "tensorboard_run": "voc20_mini_frcnn_resnet_12block_fpn_adamw_cosine_256_hardneg_roi_ft5",
+              "validation_metric": "mAP50",
+              "peak": 18.52,
+              "logged_step": 4
+            },
+            {
+              "tensorboard_run": "voc20_mini_frcnn_resnet_12block_fpn_adamw_cosine_256_hflip",
+              "validation_metric": "mAP50",
+              "peak": 18.25,
+              "logged_step": 26
+            },
+            {
+              "tensorboard_run": "voc20_mini_frcnn_resnet_12block_fpn_adamw_cosine_256_hflip_crop",
+              "validation_metric": "mAP50",
+              "peak": 19.11,
+              "logged_step": 29
+            },
+            {
+              "tensorboard_run": "voc20_mini_frcnn_resnet_12block_fpn_adamw_cosine_256_random_roi_ft5",
+              "validation_metric": "mAP50",
+              "peak": 19.07,
+              "logged_step": 4
+            },
+            {
+              "tensorboard_run": "voc20_mini_frcnn_resnet_12block_stride4_adamw_cosine_256",
+              "validation_metric": "mAP50",
+              "peak": 16.72,
+              "logged_step": 28
+            },
+            {
+              "tensorboard_run": "voc20_mini_frcnn_resnet_18block_fpn_adamw_cosine_256_hflip_crop",
+              "validation_metric": "mAP50",
+              "peak": 20.6,
+              "logged_step": 28
+            },
+            {
+              "tensorboard_run": "voc20_mini_frcnn_resnet_18block_fpn_adamw_cosine_256_hflip_crop_ep60",
+              "validation_metric": "mAP50",
+              "peak": 29.77,
+              "logged_step": 57
+            },
+            {
+              "tensorboard_run": "voc20_mini_frcnn_resnet_6block_stride4",
+              "validation_metric": "mAP50",
+              "peak": 16.12,
+              "logged_step": 28
+            },
+            {
+              "tensorboard_run": "voc20_rpn_128px_9anchors_adam_ep10",
+              "validation_metric": "Proposal recall at 100, IoU 0.50",
+              "peak": 56.41,
+              "logged_step": 8
+            },
+            {
+              "tensorboard_run": "voc20_tv_frcnn_r50fpn_v2_coco_hflip_crop",
+              "validation_metric": "mAP50",
+              "peak": 66.5,
+              "logged_step": 4
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "observations": [],
+  "source_artifacts": {}
+}
