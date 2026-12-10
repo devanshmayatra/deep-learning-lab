@@ -7,24 +7,28 @@ import torch
 from .checkpoint import load_checkpoint, save_checkpoint
 
 
-def train_one_epoch(model, loader, optimizer, device, label_smoothing=0.0):
+def train_one_epoch(
+    model, loader, optimizer, device, label_smoothing=0.0, *, batch_loss=None
+):
     model.train()
-
     total_loss = 0.0
     total_examples = 0
 
-    for images, labels in loader:
-        images = images.to(device)
-        labels = labels.to(device)
-
+    for batch in loader:
         optimizer.zero_grad()
 
-        logits = model(images)
-        loss = torch.nn.functional.cross_entropy(logits, labels, label_smoothing=label_smoothing)
+        if batch_loss is None:
+            images, labels = batch
+            logits = model(images.to(device))
+            loss = torch.nn.functional.cross_entropy(
+                logits, labels.to(device), label_smoothing=label_smoothing
+            )
+            batch_size = labels.shape[0]
+        else:
+            loss, batch_size = batch_loss(model, batch, device)
+
         loss.backward()
         optimizer.step()
-
-        batch_size = labels.shape[0]
         total_loss += loss.item() * batch_size
         total_examples += batch_size
 
