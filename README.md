@@ -8,6 +8,8 @@ My foundations follow Karpathy’s course and Michigan Online. The FPN Faster R-
 
 Separate project repositories: [BraTS 3D brain tumor segmentation](https://github.com/devanshmayatra/brain-tumor-segmentation-3d) and [EuroSAT ViT](https://github.com/devanshmayatra/eurostat-vit).
 
+[Highlights](#highlights) · [Repository and Results](#repository-and-results) · [Datasets](#datasets) · [CIFAR-100](#cifar-100-results) · [Detection](#object-detection) · [Tracking](#object-tracking) · [Segmentation](#segmentation) · [Transformers](#sequence-models-and-vision-transformers) · [Install](#install-the-libraries) · [Run the Notebooks](#run-the-notebooks)
+
 ## Highlights
 
 - **29.11% VOC07 mAP50** on the Pascal VOC 2007 test set with an 18-block ResNet-FPN Faster R-CNN trained from scratch in MiniNN.
