@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "topic": "DeepVisionLab/representation_learning/clip",
+  "title": "Toy CLIP results",
+  "sections": [
+    {
+      "title": "Synthetic data and encoders",
+      "notes_markdown": "Four programmatically drawn 32 × 32 images pair red and blue squares and circles with two-token captions. The image encoder is a small CNN. The text encoder averages 32-dimensional token embeddings. Training uses symmetric contrastive cross-entropy over normalized image and caption embeddings. The augmentation samples integer translations from −6 to +6 pixels on both axes, excluding the four held-out axial offsets.",
+      "tables": []
+    },
+    {
+      "title": "Retrieval results",
+      "notes_markdown": "The original model retrieved all four training pairs in both directions. Global average pooling after max pooling replaced the flatten-based spatial head in the third experiment. Each shifted-image measurement uses four shapes at four held-out translations.",
+      "tables": [
+        {
+          "columns": [
+            {
+              "key": "model",
+              "label": "Model and training",
+              "unit": null
+            },
+            {
+              "key": "shifted_caption_accuracy",
+              "label": "Shifted-image caption accuracy",
+              "unit": "percent"
+            }
+          ],
+          "rows": [
+            {
+              "model": "Flatten head, centered training",
+              "shifted_caption_accuracy": 43.8
+            },
+            {
+              "model": "Flatten head, random translations",
+              "shifted_caption_accuracy": 56.2
+            },
+            {
+              "model": "Global average pooling, random translations",
+              "shifted_caption_accuracy": 100.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Held-out combination",
+      "notes_markdown": "A separate run omitted the blue-circle training pair. With all four captions available at evaluation, it retrieved blue circle on all four translated blue-circle images. This is a single synthetic combination check.",
+      "tables": []
+    }
+  ],
+  "observations": [
+    {
+      "metric": "held_out_combination_correct",
+      "value": 4,
+      "unit": "images"
+    },
+    {
+      "metric": "held_out_combination_total",
+      "value": 4,
+      "unit": "images"
+    }
+  ],
+  "source_artifacts": {}
+}
